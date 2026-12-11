@@ -88,9 +88,11 @@ dataset release ground truth in each original run's ENU frame.
 </p>
 
 <p align="center">
-  <a href="support_files/images/zhouzhi_trajectory_comparison.png"><img src="support_files/images/zhouzhi_trajectory_comparison.png" width="760" alt="Zhouzhi01 and Zhouzhi02 horizontal trajectory comparison"></a>
+  <a href="support_files/images/zhouzhi_trajectory_satellite_comparison.png"><img src="support_files/images/zhouzhi_trajectory_satellite_comparison.png" width="760" alt="Zhouzhi01 and Zhouzhi02 horizontal trajectories overlaid on satellite imagery"></a>
   <br>
-  <em>Zhouzhi01 and Zhouzhi02: horizontal trajectories compared with ground truth and VIO.</em>
+  <em>Zhouzhi01 and Zhouzhi02: horizontal trajectories compared with ground truth and VIO. Basemap: Google satellite imagery.</em>
+  <br>
+  <a href="support_files/images/zhouzhi_trajectory_comparison.png">View without basemap</a>
 </p>
 
 Run provenance and historical results are available in the
