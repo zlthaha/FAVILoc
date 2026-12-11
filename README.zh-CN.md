@@ -25,6 +25,8 @@ FAVILoc 是一套基于 ROS 1 的无人机地理定位系统，将 VINS-Mono 的
 卫星影像定位结合。系统利用重力对齐、运动引导的切片选择、TensorRT 推理和时变尺度固定滞后图，
 将局部里程计约束到地理参考地图中。
 
+Jetson Orin 部署请使用 [ROS 2 Humble 分支](https://github.com/zlthaha/FAVILoc/tree/port/jetson-orin-arm64-ros2)。
+
 <p align="center">
   <a href="support_files/images/architecture.svg"><img src="support_files/images/architecture.svg" width="720" alt="FAVILoc 系统框架：视觉惯性里程计、查询图像处理、切片检索、几何匹配和融合"></a>
 </p>

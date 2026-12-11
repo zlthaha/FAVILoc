@@ -26,6 +26,8 @@ satellite-image localization. Gravity-aligned query views, motion-guided tile
 selection, TensorRT inference and a fixed-lag graph with time-varying scale
 connect local odometry to a georeferenced map.
 
+For Jetson Orin, use the [ROS 2 Humble branch](https://github.com/zlthaha/FAVILoc/tree/port/jetson-orin-arm64-ros2).
+
 <p align="center">
   <a href="support_files/images/architecture.svg"><img src="support_files/images/architecture.svg" width="720" alt="System architecture: VIO, query preparation, tile retrieval, geometric matching and fusion"></a>
 </p>

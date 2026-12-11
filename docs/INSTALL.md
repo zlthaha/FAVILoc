@@ -23,7 +23,7 @@ assume that an arbitrary latest Ceres/TensorRT release has the same APIs.
 ```bash
 mkdir -p ~/vio_vpr_ws/src
 cd ~/vio_vpr_ws/src
-git clone --branch master https://github.com/zlthaha/FAVILoc-public.git
+git clone --branch master https://github.com/zlthaha/FAVILoc.git
 source /opt/ros/noetic/setup.bash
 export TENSORRT_ROOT=/absolute/path/to/TensorRT
 export TENSORRT_LIBRARY_DIR="$TENSORRT_ROOT/lib"
