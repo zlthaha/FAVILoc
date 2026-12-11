@@ -30,6 +30,8 @@ For Jetson Orin, use the [ROS 2 Humble branch](https://github.com/zlthaha/FAVILo
 
 <p align="center">
   <a href="support_files/images/architecture.svg"><img src="support_files/images/architecture.svg" width="720" alt="System architecture: VIO, query preparation, tile retrieval, geometric matching and fusion"></a>
+  <br>
+  <em><strong>Fig. 1.</strong> FAVILoc system architecture.</em>
 </p>
 
 ## ▣ What the system does
@@ -61,6 +63,8 @@ TD06, and ROS 1 validation of revision `6384b1f` for the remaining sequences.
 Zhouzhi uses the 2026-10-27 Jetson Orin ROS 2 runs, re-evaluated against the
 dataset release ground truth in each original run's ENU frame.
 
+**Table 1. Horizontal trajectory RMSE on AerialVL and Zhouzhi**
+
 | Dataset | Sequence | Horizontal trajectory RMSE (m) ↓ |
 |---|---|---:|
 | AerialVL | TD01 | 4.756 |
@@ -77,6 +81,8 @@ dataset release ground truth in each original run's ENU frame.
 
 <p align="center">
   <a href="support_files/images/results.svg"><img src="support_files/images/results.svg" width="720" alt="Horizontal trajectory RMSE for the validated sequences"></a>
+  <br>
+  <em><strong>Fig. 2.</strong> Horizontal trajectory RMSE by sequence.</em>
 </p>
 
 ### ↳ Trajectory comparisons
@@ -84,13 +90,13 @@ dataset release ground truth in each original run's ENU frame.
 <p align="center">
   <a href="support_files/images/aerialvl_trajectory_comparison.png"><img src="support_files/images/aerialvl_trajectory_comparison.png" width="760" alt="AerialVL TD01–TD06 trajectories compared with ground truth and VIO, with local enlargements"></a>
   <br>
-  <em>AerialVL TD01–TD06: horizontal trajectories with local enlargements.</em>
+  <em><strong>Fig. 3.</strong> Horizontal trajectory comparisons on AerialVL TD01–TD06, with local enlargements.</em>
 </p>
 
 <p align="center">
   <a href="support_files/images/zhouzhi_trajectory_satellite_comparison.png"><img src="support_files/images/zhouzhi_trajectory_satellite_comparison.png" width="760" alt="Zhouzhi01 and Zhouzhi02 horizontal trajectories overlaid on satellite imagery"></a>
   <br>
-  <em>Zhouzhi01 and Zhouzhi02: horizontal trajectories compared with ground truth and VIO. Basemap: Google satellite imagery.</em>
+  <em><strong>Fig. 4.</strong> Horizontal trajectory comparisons on Zhouzhi01 and Zhouzhi02. Basemap: Google satellite imagery.</em>
   <br>
   <a href="support_files/images/zhouzhi_trajectory_comparison.png">View without basemap</a>
 </p>
@@ -118,10 +124,12 @@ IMU measurements, calibration reports and reference trajectories.
   <a href="support_files/images/zhouzhi-acquisition-platform.svg"><img src="support_files/images/zhouzhi-acquisition-platform.svg" width="34.1511%" align="top" alt="Zhouzhi data collection UAV with its mounted payload"></a>
   <a href="support_files/images/zhouzhi-onboard-instrumentation.svg"><img src="support_files/images/zhouzhi-onboard-instrumentation.svg" width="51.8489%" align="top" alt="Annotated sensors and electronics in the Zhouzhi payload"></a>
   <br>
-  <em>(a) UAV Data Collection Platform · (b) Onboard Instrumentation</em>
+  <em><strong>Fig. 5.</strong> Zhouzhi data collection system: (a) UAV platform; (b) onboard instrumentation.</em>
 </p>
 
 ### ⚙ Acquisition equipment and configuration
+
+**Table 2. Zhouzhi data collection equipment and configuration**
 
 | Component | Make / model | Configuration | Role |
 |---|---|---|---|
@@ -133,6 +141,8 @@ IMU measurements, calibration reports and reference trajectories.
 ### ↓ Dataset downloads
 
 Download links for the Zhouzhi flight dataset:
+
+**Table 3. Zhouzhi UAV dataset download links**
 
 | Provider | Download link | Access code |
 |---|---|---|
@@ -198,6 +208,8 @@ overwriting existing files.
 
 ## ⊞ Repository layout
 
+**Table 4. FAVILoc repository layout**
+
 | Directory | Purpose |
 |---|---|
 | [config/](config/README.md) | One five-file configuration set per sequence; launches, results and provenance. |
@@ -224,6 +236,8 @@ Engineering and Geomatics, Chang'an University.
 
 <p align="center">
   <img src="support_files/images/inbds-team.gif" width="720" alt="InBDS team, Chang'an University">
+  <br>
+  <em><strong>Fig. 6.</strong> InBDS team at Chang'an University.</em>
 </p>
 
 This work is based on [VINS-Mono](https://github.com/HKUST-Aerial-Robotics/VINS-Mono).

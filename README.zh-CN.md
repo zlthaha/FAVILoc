@@ -29,6 +29,8 @@ Jetson Orin 部署请使用 [ROS 2 Humble 分支](https://github.com/zlthaha/FAV
 
 <p align="center">
   <a href="support_files/images/architecture.svg"><img src="support_files/images/architecture.svg" width="720" alt="FAVILoc 系统框架：视觉惯性里程计、查询图像处理、切片检索、几何匹配和融合"></a>
+  <br>
+  <em><strong>图 1.</strong> FAVILoc 系统框架。</em>
 </p>
 
 ## ▣ 系统特点
@@ -50,6 +52,8 @@ Jetson Orin 部署请使用 [ROS 2 Humble 分支](https://github.com/zlthaha/FAV
 归档结果，其余序列使用 `6384b1f` 版本的 ROS 1 验证结果。
 周至结果来自 2026-10-27 的 Jetson Orin ROS 2 运行，使用发布版真值在原运行的 ENU 坐标系下重新评估。
 
+**表 1. AerialVL 和周至数据集的水平轨迹 RMSE**
+
 | 数据集 | 序列 | 水平轨迹 RMSE（m）↓ |
 |---|---|---:|
 | AerialVL | TD01 | 4.756 |
@@ -66,6 +70,8 @@ Jetson Orin 部署请使用 [ROS 2 Humble 分支](https://github.com/zlthaha/FAV
 
 <p align="center">
   <a href="support_files/images/results.svg"><img src="support_files/images/results.svg" width="720" alt="各测试序列的水平轨迹 RMSE"></a>
+  <br>
+  <em><strong>图 2.</strong> 各测试序列的水平轨迹 RMSE。</em>
 </p>
 
 ### ↳ 轨迹对比
@@ -73,13 +79,13 @@ Jetson Orin 部署请使用 [ROS 2 Humble 分支](https://github.com/zlthaha/FAV
 <p align="center">
   <a href="support_files/images/aerialvl_trajectory_comparison.png"><img src="support_files/images/aerialvl_trajectory_comparison.png" width="760" alt="AerialVL TD01–TD06 的水平轨迹对比，含真值、VIO 和局部放大区域"></a>
   <br>
-  <em>AerialVL TD01–TD06：水平轨迹及局部放大。</em>
+  <em><strong>图 3.</strong> AerialVL TD01–TD06 水平轨迹对比及局部放大。</em>
 </p>
 
 <p align="center">
   <a href="support_files/images/zhouzhi_trajectory_satellite_comparison.png"><img src="support_files/images/zhouzhi_trajectory_satellite_comparison.png" width="760" alt="叠加于卫星底图的 Zhouzhi01 和 Zhouzhi02 水平轨迹对比"></a>
   <br>
-  <em>Zhouzhi01 与 Zhouzhi02：融合、VIO 与参考轨迹的对比。底图来源：Google 卫星影像。</em>
+  <em><strong>图 4.</strong> Zhouzhi01 和 Zhouzhi02 水平轨迹对比。底图来源：Google 卫星影像。</em>
   <br>
   <a href="support_files/images/zhouzhi_trajectory_comparison.png">查看无底图版本</a>
 </p>
@@ -101,10 +107,12 @@ TD10 和两条周至序列使用视觉惯性初始化。各次运行的初始化
   <a href="support_files/images/zhouzhi-acquisition-platform.svg"><img src="support_files/images/zhouzhi-acquisition-platform.svg" width="34.1511%" align="top" alt="搭载采集设备的周至数据采集无人机"></a>
   <a href="support_files/images/zhouzhi-onboard-instrumentation.svg"><img src="support_files/images/zhouzhi-onboard-instrumentation.svg" width="51.8489%" align="top" alt="周至机载传感器与电子设备详图"></a>
   <br>
-  <em>(a) 无人机数据采集平台 · (b) 机载设备详图</em>
+  <em><strong>图 5.</strong> 周至数据采集系统：(a) 无人机平台；(b) 机载设备详图。</em>
 </p>
 
 ### ⚙ 设备及配置
+
+**表 2. 周至数据采集设备及配置**
 
 | 设备 | 品牌／型号 | 配置 | 用途 |
 |---|---|---|---|
@@ -114,6 +122,8 @@ TD10 和两条周至序列使用视觉惯性初始化。各次运行的初始化
 | GNSS/INS 参考系统 | 待补充 | 接收机与天线配置待补充 | 生成后处理参考轨迹，不作为定位输入 |
 
 ### ↓ 数据下载
+
+**表 3. 周至无人机数据集下载链接**
 
 | 网盘 | 下载链接 | 提取码 |
 |---|---|---|
@@ -166,6 +176,8 @@ rosbag play --clock -r 1.0 /absolute/path/to/TD_01.bag
 
 ## ⊞ 仓库结构
 
+**表 4. FAVILoc 仓库目录与用途**
+
 | 目录 | 用途 |
 |---|---|
 | [config/](config/README.md) | 各序列的配置、启动文件、结果与来源记录。 |
@@ -189,6 +201,8 @@ FAVILoc 由长安大学地质工程与测绘学院 InBDS 团队开发。
 
 <p align="center">
   <img src="support_files/images/inbds-team.gif" width="720" alt="长安大学 InBDS 团队">
+  <br>
+  <em><strong>图 6.</strong> 长安大学 InBDS 团队。</em>
 </p>
 
 本项目基于 [VINS-Mono](https://github.com/HKUST-Aerial-Robotics/VINS-Mono)，
