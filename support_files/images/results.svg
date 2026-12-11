@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title desc">
+<title id="title">FAVILoc trajectory accuracy</title>
+<desc id="desc">Horizontal trajectory RMSE in metres for AerialVL and Zhouzhi, with Zhouzhi results measured on Jetson Orin. Source: config/sequence_index.json.</desc>
+<style>
+.canvas{fill:#fff}.text{fill:#1f2328}.muted{fill:#59636e}
+.grid{stroke:#d1d9e0;stroke-dasharray:2 4}.rule{stroke:#d1d9e0}
+.blue{color:#0969da}.teal{color:#087e78}
+@media (prefers-color-scheme:dark){
+.canvas{fill:#0d1117}.text{fill:#f0f6fc}.muted{fill:#9198a1}
+.grid,.rule{stroke:#3d444d}.blue{color:#58a6ff}.teal{color:#56d4c6}
+}
+</style>
+<rect class="canvas" width="760" height="380" rx="6"/>
+<g class="text" font-family="system-ui,Arial,sans-serif" font-size="14">
+<text class="muted" x="20" y="21" font-size="12" font-weight="600">Sequence</text>
+<text class="muted" x="740" y="21" text-anchor="end" font-size="12" font-weight="600">RMSE (m)</text>
+<path class="rule" d="M20 33H740"/>
+<path class="rule" d="M140.00 33V340"/>
+<text class="muted" x="140.00" y="361" text-anchor="middle" font-size="12">0</text>
+<path class="grid" d="M212.00 33V340"/>
+<text class="muted" x="212.00" y="361" text-anchor="middle" font-size="12">1</text>
+<path class="grid" d="M284.00 33V340"/>
+<text class="muted" x="284.00" y="361" text-anchor="middle" font-size="12">2</text>
+<path class="grid" d="M356.00 33V340"/>
+<text class="muted" x="356.00" y="361" text-anchor="middle" font-size="12">3</text>
+<path class="grid" d="M428.00 33V340"/>
+<text class="muted" x="428.00" y="361" text-anchor="middle" font-size="12">4</text>
+<path class="grid" d="M500.00 33V340"/>
+<text class="muted" x="500.00" y="361" text-anchor="middle" font-size="12">5</text>
+<path class="grid" d="M572.00 33V340"/>
+<text class="muted" x="572.00" y="361" text-anchor="middle" font-size="12">6</text>
+<path class="grid" d="M644.00 33V340"/>
+<text class="muted" x="644.00" y="361" text-anchor="middle" font-size="12">7</text>
+<g class="blue">
+<text x="20" y="52" fill="currentColor" font-weight="700">AerialVL</text>
+<text x="32" y="75">TD01</text>
+<path d="M140 70H482.45" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="482.45" cy="70" r="4" fill="currentColor"/>
+<text x="740" y="75" text-anchor="end" font-variant-numeric="tabular-nums">4.756</text>
+<text x="32" y="98">TD02</text>
+<path d="M140 93H471.98" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="471.98" cy="93" r="4" fill="currentColor"/>
+<text x="740" y="98" text-anchor="end" font-variant-numeric="tabular-nums">4.611</text>
+<text x="32" y="121">TD03</text>
+<path d="M140 116H517.72" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="517.72" cy="116" r="4" fill="currentColor"/>
+<text x="740" y="121" text-anchor="end" font-variant-numeric="tabular-nums">5.246</text>
+<text x="32" y="144">TD04</text>
+<path d="M140 139H442.04" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="442.04" cy="139" r="4" fill="currentColor"/>
+<text x="740" y="144" text-anchor="end" font-variant-numeric="tabular-nums">4.195</text>
+<text x="32" y="167">TD05</text>
+<path d="M140 162H610.97" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="610.97" cy="162" r="4" fill="currentColor"/>
+<text x="740" y="167" text-anchor="end" font-variant-numeric="tabular-nums">6.541</text>
+<text x="32" y="190">TD06</text>
+<path d="M140 185H463.62" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="463.62" cy="185" r="4" fill="currentColor"/>
+<text x="740" y="190" text-anchor="end" font-variant-numeric="tabular-nums">4.495</text>
+<text x="32" y="213">TD07</text>
+<path d="M140 208H532.65" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="532.65" cy="208" r="4" fill="currentColor"/>
+<text x="740" y="213" text-anchor="end" font-variant-numeric="tabular-nums">5.453</text>
+<text x="32" y="236">TD08</text>
+<path d="M140 231H570.31" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="570.31" cy="231" r="4" fill="currentColor"/>
+<text x="740" y="236" text-anchor="end" font-variant-numeric="tabular-nums">5.976</text>
+<text x="32" y="259">TD10</text>
+<path d="M140 254H339.51" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="339.51" cy="254" r="4" fill="currentColor"/>
+<text x="740" y="259" text-anchor="end" font-variant-numeric="tabular-nums">2.771</text>
+</g>
+<g class="teal">
+<text x="20" y="286" fill="currentColor" font-weight="700">Zhouzhi</text>
+<text x="32" y="309">Zhouzhi01</text>
+<path d="M140 304H393.93" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="393.93" cy="304" r="4" fill="currentColor"/>
+<text x="740" y="309" text-anchor="end" font-variant-numeric="tabular-nums">3.527</text>
+<text x="32" y="332">Zhouzhi02</text>
+<path d="M140 327H323.24" stroke="currentColor" stroke-opacity=".32" stroke-width="1.25"/>
+<circle cx="323.24" cy="327" r="4" fill="currentColor"/>
+<text x="740" y="332" text-anchor="end" font-variant-numeric="tabular-nums">2.545</text>
+</g>
+</g></svg>

@@ -1,0 +1,386 @@
+{
+  "dataset": "zhouzhi",
+  "sequence": "Zhouzhi02",
+  "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017",
+  "selection": "lowest audited online Internal RMSE within the retained method; paired Public from the same run",
+  "historical_metrics": {
+    "fusion_public": {
+      "count": 7856,
+      "rmse": 2.7306957339069924,
+      "mean": 2.447046655533924,
+      "median": 2.3466760672095655,
+      "std": 1.211883598708261,
+      "min": 0.024222387845961237,
+      "max": 5.980092779748263,
+      "p90": 4.044213092021286,
+      "p95": 4.345217856207377,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1768625265.05,
+      "last_timestamp": 1768626050.55,
+      "moving_count": 6197,
+      "mean_speed_mps": 3.423290315938645,
+      "along_mean_m": -1.6361611465961767,
+      "along_rmse_m": 2.311256749987343,
+      "cross_mean_m": 1.334957304368751,
+      "cross_rmse_m": 1.7109257468540648,
+      "error_speed_correlation": 0.4186919237986755
+    },
+    "fusion_internal": {
+      "count": 7850,
+      "rmse": 2.7291744500194017,
+      "mean": 2.449572686430605,
+      "median": 2.3296985317748846,
+      "std": 1.203323245238723,
+      "min": 0.014014597273704632,
+      "max": 5.915332536979117,
+      "p90": 3.9929100941104014,
+      "p95": 4.369703193835656,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1768625265.65,
+      "last_timestamp": 1768626050.55,
+      "moving_count": 6191,
+      "mean_speed_mps": 3.422147111683154,
+      "along_mean_m": -1.6493355287854758,
+      "along_rmse_m": 2.316216970602407,
+      "cross_mean_m": 1.3631304821960584,
+      "cross_rmse_m": 1.7080913897263963,
+      "error_speed_correlation": 0.45102642016986694
+    }
+  },
+  "current_code_complete_1x_validated": false,
+  "default_pin_reference": "496d510",
+  "files": {
+    "vins_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/vins_config.yaml",
+      "source_sha256": "5d1d20e8b75bc4a6aedb6cb1050585cbe221abb8c003075562265f4ce870fb9c",
+      "changes": {
+        "path_and_backend_updates": {
+          "output_path": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/vio"
+        }
+      },
+      "migrated_sha256": "52bf2e7ab60fdf27b35732ec627c47b065c208a91cdfeaed20dd5dc7ed63ffe8"
+    },
+    "query_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/query_config.yaml",
+      "source_sha256": "494659b466c7dff089d31b7fd83ea43b07333d7e6ca8afcfeb1410f264f574db",
+      "changes": {
+        "path_and_backend_updates": {
+          "vins_config_file": "$(find vins_vpr_config)/zhouzhi/Zhouzhi02/vins_config.yaml",
+          "preprocessing_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/query_preprocessing.tsv"
+        }
+      },
+      "migrated_sha256": "cb015b6674a6d33a7dcfe5e6186251eceec44aea0a3bf04f783657090b94957f"
+    },
+    "vpr_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/vpr_config.yaml",
+      "source_sha256": "eec893150a498317384b0f95ea5e64f61a7fbf253530126510db4c2cbadcb27e",
+      "changes": {
+        "removed_obsolete_keys": [
+          "center_file",
+          "global_spatial_clustering_enabled"
+        ],
+        "path_and_backend_updates": {
+          "diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/retrieval_candidates.tsv",
+          "database_manifest": "$(find vins_vpr_config)/../weights/dino/database/database_manifest.json",
+          "dino_engine_file": "$(find vins_vpr_config)/../weights/dino/dino_key9_s4_fp32.engine",
+          "vpr_config_id": "zhouzhi-side120m-dino-key9-s4-vlad32-trt-v1-position"
+        }
+      },
+      "migrated_sha256": "843faa23c0565b80853d76d2aa7fedadfbdebeea19f37c8d9cd88a5128ca625e"
+    },
+    "matcher_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/matcher_config.yaml",
+      "source_sha256": "b8678d5bc4065065b3127997927ca3a2719272835fb8b6e7aba43e6f2df52032",
+      "changes": {
+        "path_and_backend_updates": {
+          "candidate_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/matcher_candidates.tsv",
+          "raw_match_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/matcher_match_points.tsv",
+          "superpoint_onnx": "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.onnx",
+          "superpoint_engine": "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.engine",
+          "lightglue_onnx": "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.onnx",
+          "lightglue_engine": "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.engine"
+        }
+      },
+      "migrated_sha256": "b37345eb100892213f1a8bce8b2402fe5f4dd9f9926da340444e785cc1969a88"
+    },
+    "fusion_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/fusion_config.yaml",
+      "source_sha256": "62af38f403d1512c1e8f278396a0f104635d78b31e7ebc5c5e99fd3ac0fe76dd",
+      "changes": {
+        "explicit_inherited_values": {
+          "vio_translation_scale_min": 0.5,
+          "vio_translation_scale_max": 2.0,
+          "window_scale_optimization_enabled": true,
+          "routine_window_scale_optimization_enabled": true
+        },
+        "removed_obsolete_keys": [
+          "recovery_recent_scale_proposal_enabled",
+          "sim2_recovery_enabled"
+        ],
+        "path_and_backend_updates": {
+          "fused_result_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/fusion_public.txt",
+          "internal_result_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/fusion_internal.txt",
+          "diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/fusion_diagnostics.tsv",
+          "pose_graph_optimization_audit_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/zhouzhi/Zhouzhi02/optimization_audit.tsv"
+        }
+      },
+      "migrated_sha256": "def1be4a33804809d1d6a6fd86dd4f042f42bffeb195180450993b6baf744ac5"
+    }
+  },
+  "migration_notes": [
+    "I/O paths moved out of historical archives.",
+    "Retrieval migrated to the current TensorRT schema-2 database; removed spatial clustering is not restored.",
+    "Historical metrics describe the source run, not a newly validated current-code result.",
+    "2026-10-23: removed retired recovery API keys without changing numeric thresholds, sequence VINS settings or Fusion factor weights. Current unified recovery still requires full live 1x revalidation."
+  ],
+  "graph_mode": "per-node time-varying scale",
+  "schema_version": 2,
+  "updated": "2026-10-25",
+  "parameter_source_archive": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017",
+  "parameter_source_metrics": {
+    "fusion_internal": {
+      "count": 7850,
+      "rmse": 2.7291744500194017,
+      "mean": 2.449572686430605,
+      "median": 2.3296985317748846,
+      "std": 1.203323245238723,
+      "min": 0.014014597273704632,
+      "max": 5.915332536979117,
+      "p90": 3.9929100941104014,
+      "p95": 4.369703193835656,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1768625265.65,
+      "last_timestamp": 1768626050.55,
+      "moving_count": 6191,
+      "mean_speed_mps": 3.422147111683154,
+      "along_mean_m": -1.6493355287854758,
+      "along_rmse_m": 2.316216970602407,
+      "cross_mean_m": 1.3631304821960584,
+      "cross_rmse_m": 1.7080913897263963,
+      "error_speed_correlation": 0.45102642016986694
+    },
+    "fusion_internal_final": {
+      "count": 7856,
+      "rmse": 2.795414297393385,
+      "mean": 2.5333903643930666,
+      "median": 2.5910425401657666,
+      "std": 1.1816405357263773,
+      "min": 0.007906222624435346,
+      "max": 5.485853051499175,
+      "p90": 4.040088981113957,
+      "p95": 4.21041611386954,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1768625265.05,
+      "last_timestamp": 1768626050.55,
+      "moving_count": 6197,
+      "mean_speed_mps": 3.423290315938645,
+      "along_mean_m": -1.7592791503260317,
+      "along_rmse_m": 2.418841533467405,
+      "cross_mean_m": 1.446448025368407,
+      "cross_rmse_m": 1.707791782000194,
+      "error_speed_correlation": 0.516523427693935
+    },
+    "fusion_public": {
+      "count": 7856,
+      "rmse": 2.7306957339069924,
+      "mean": 2.447046655533924,
+      "median": 2.3466760672095655,
+      "std": 1.211883598708261,
+      "min": 0.024222387845961237,
+      "max": 5.980092779748263,
+      "p90": 4.044213092021286,
+      "p95": 4.345217856207377,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1768625265.05,
+      "last_timestamp": 1768626050.55,
+      "moving_count": 6197,
+      "mean_speed_mps": 3.423290315938645,
+      "along_mean_m": -1.6361611465961767,
+      "along_rmse_m": 2.311256749987343,
+      "cross_mean_m": 1.334957304368751,
+      "cross_rmse_m": 1.7109257468540648,
+      "error_speed_correlation": 0.4186919237986755
+    }
+  },
+  "evaluation_protocol": {
+    "error": "horizontal ENU Euclidean trajectory error",
+    "time_support": "after each run global initialization and within GT support",
+    "sampling": "native output timestamps",
+    "alignment": "none",
+    "timestamp_offset_sec": 0,
+    "internal": "online fusion_internal.txt; never retrospective fusion_internal_final.txt",
+    "selection": "lowest audited online Internal RMSE within the retained method; paired Public from the same run"
+  },
+  "selected_metrics": {
+    "fusion_public": {
+      "count": 7856,
+      "rmse": 2.7306957339069924,
+      "mean": 2.447046655533924,
+      "median": 2.3466760672095655,
+      "std": 1.211883598708261,
+      "min": 0.024222387845961237,
+      "max": 5.980092779748263,
+      "p90": 4.044213092021286,
+      "p95": 4.345217856207377,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1768625265.05,
+      "last_timestamp": 1768626050.55,
+      "moving_count": 6197,
+      "mean_speed_mps": 3.423290315938645,
+      "along_mean_m": -1.6361611465961767,
+      "along_rmse_m": 2.311256749987343,
+      "cross_mean_m": 1.334957304368751,
+      "cross_rmse_m": 1.7109257468540648,
+      "error_speed_correlation": 0.4186919237986755
+    },
+    "fusion_internal": {
+      "count": 7850,
+      "rmse": 2.7291744500194017,
+      "mean": 2.449572686430605,
+      "median": 2.3296985317748846,
+      "std": 1.203323245238723,
+      "min": 0.014014597273704632,
+      "max": 5.915332536979117,
+      "p90": 3.9929100941104014,
+      "p95": 4.369703193835656,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1768625265.65,
+      "last_timestamp": 1768626050.55,
+      "moving_count": 6191,
+      "mean_speed_mps": 3.422147111683154,
+      "along_mean_m": -1.6493355287854758,
+      "along_rmse_m": 2.316216970602407,
+      "cross_mean_m": 1.3631304821960584,
+      "cross_rmse_m": 1.7080913897263963,
+      "error_speed_correlation": 0.45102642016986694
+    }
+  },
+  "selected_result_is_current_code": false,
+  "validation_flag_definition": "True only when the selected result itself used the 2026-10-24 corridor implementation; see latest_validation for other runs.",
+  "latest_validation": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/Zhouzhi02",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 2.7328385213455273,
+    "internal_rmse_m": 2.7296958932251627,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": false,
+    "corresponding_configuration_run_count": 1,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "event_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/FINAL_REPORT.md",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/Zhouzhi02/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 231.7006139755249,
+    "recovery_commit_count": 1,
+    "end_recovery_or_probe_active": false
+  },
+  "selection_evidence": [
+    "/home/bds/vio_vpr_ws/experiment_archive/best_results_20261024/config_before_update/zhouzhi/Zhouzhi02/provenance.json",
+    "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/manifest.json",
+    "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/metrics.json"
+  ],
+  "selected_metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/metrics.json",
+  "selection_notes": [
+    "保留未使用 GNSS 初始化的历史完整 1×运行；当前走廊版本待复验。"
+  ],
+  "numeric_yaml_changes_this_update": {},
+  "selected_result_runtime_files": {
+    "vins_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/vins_config.yaml",
+      "bytes": 4100,
+      "sha256": "5d1d20e8b75bc4a6aedb6cb1050585cbe221abb8c003075562265f4ce870fb9c"
+    },
+    "query_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/query_config.yaml",
+      "bytes": 2069,
+      "sha256": "494659b466c7dff089d31b7fd83ea43b07333d7e6ca8afcfeb1410f264f574db"
+    },
+    "vpr_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/vpr_config.yaml",
+      "bytes": 2927,
+      "sha256": "eec893150a498317384b0f95ea5e64f61a7fbf253530126510db4c2cbadcb27e"
+    },
+    "matcher_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/matcher_config.yaml",
+      "bytes": 5093,
+      "sha256": "b8678d5bc4065065b3127997927ca3a2719272835fb8b6e7aba43e6f2df52032"
+    },
+    "fusion_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/zhouzhi02_current_live1x_1017/runtime/fusion_config.yaml",
+      "bytes": 4307,
+      "sha256": "62af38f403d1512c1e8f278396a0f104635d78b31e7ebc5c5e99fd3ac0fe76dd"
+    }
+  },
+  "compact_archive": "/home/bds/vio_vpr_ws/experiment_archive/best_results_20261024/selected_runs/zhouzhi/Zhouzhi02",
+  "current_version_best": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/Zhouzhi02",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 2.7328385213455273,
+    "internal_rmse_m": 2.7296958932251627,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": false,
+    "corresponding_configuration_run_count": 1,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "event_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/FINAL_REPORT.md",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/Zhouzhi02/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 231.7006139755249,
+    "recovery_commit_count": 1,
+    "end_recovery_or_probe_active": false
+  },
+  "current_algorithm_source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+  "current_configuration_complete_1x_validated": true,
+  "recommended_configuration": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/Zhouzhi02",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 2.7328385213455273,
+    "internal_rmse_m": 2.7296958932251627,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": false,
+    "corresponding_configuration_run_count": 1,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "event_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/FINAL_REPORT.md",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/Zhouzhi02/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 231.7006139755249,
+    "recovery_commit_count": 1,
+    "end_recovery_or_probe_active": false,
+    "repeatability": "One corresponding current-source complete live1x run; repeat variance not measured.",
+    "scope": "Current-source validation; historical selected archive remains unchanged."
+  },
+  "current_configuration_validation_ref": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+  "current_configuration_status": "complete_original_sensor_live1x_audited"
+}

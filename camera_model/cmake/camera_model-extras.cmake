@@ -1,0 +1,2 @@
+include(CMakeFindDependencyMacro)
+find_dependency(Boost REQUIRED COMPONENTS filesystem program_options system)

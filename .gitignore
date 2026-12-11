@@ -1,0 +1,96 @@
+*~
+*.rviz.user
+ex_calib_result.yaml
+vins_result.csv
+iphone.launch
+iphone/
+A3_rs/
+A3_rs.launch
+test/
+!loose_vpr_fusion/test/
+!loose_vpr_fusion/test/*.cpp
+!loose_vpr_fusion/test/*.test
+!loose_vpr_common/test/
+!loose_vpr_common/test/*.cpp
+!loose_vpr_matcher/test/
+!loose_vpr_matcher/test/*.cpp
+!loose_vpr_query/test/
+!loose_vpr_query/test/*.cpp
+!loose_vpr_preprocessor/test/
+!loose_vpr_preprocessor/test/*.py
+test.launch
+.vscode/
+
+# Local tooling and Python caches
+.idea/
+.agents/
+.codex/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Catkin/build/runtime outputs
+.catkin_tools/
+build/
+devel/
+install/
+log/
+logs/
+*.log
+*.bag
+*.bag.active
+*.engine
+*.engine.*
+*.sfc
+*.npy
+*.npz
+
+# Local benchmark artifacts.
+
+# Fixed-input Fusion replay cases and generated run outputs.
+/output/
+/experiment_archive/
+/map_database/*
+!/map_database/README.md
+
+# Deployment assets are kept in one repository-level directory. Reproducible
+# source weights and ONNX graphs may be versioned; device-specific TensorRT
+# plans and generated descriptor databases stay local.
+weights/*
+!weights/README.md
+!weights/superpoint/
+!weights/superpoint/*.onnx
+!weights/lightglue/
+!weights/lightglue/*.onnx
+!weights/dino/
+!weights/dino/*.onnx
+!weights/dino/*.pth
+weights/**/*.engine
+weights/**/*.engine.*
+weights/dino/database/
+weights/dino/database/**
+weights/dino/lingshan_database/
+weights/dino/lingshan_database/**
+weights/dino/zhouzhi_vlad32_vocabulary.*
+weights/**/*.sfc
+weights/**/*.npy
+weights/**/*.npz
+weights/**/*.bag
+
+# Legacy locations are no longer used.
+loose_vpr_retrieval/models/
+loose_vpr_retrieval/data/
+loose_vpr_retrieval/artifacts/
+loose_vpr_matcher/weights/
+
+# Downloaded reference trajectories are dataset assets, not source files.
+/eval/groundtruth/

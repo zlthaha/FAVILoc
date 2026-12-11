@@ -1,0 +1,99 @@
+%YAML:1.0
+
+# AerialVL TD05: archived VINS runtime configuration.
+# Calibration is transcribed from rosbag/TD_03/kalibr_imucam_chain.yaml.
+imu_topic: "/imu/data"
+image_topic: "/camera_array/cam0/image_raw"
+output_path: "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD05/vio"
+
+# Camera calibration.
+model_type: PINHOLE
+camera_name: camera
+image_width: 2048
+image_height: 1536
+# Image-resize A/B control.  Set to 0 for the historical full-resolution
+# baseline; set to 1 to process 1024x768 with consistently scaled intrinsics.
+image_resize: 1
+image_resize_scale: 0.5
+distortion_parameters:
+   k1: -0.08683013432585018
+   k2: 0.0701894251004425
+   p1: -0.0007017351213969548
+   p2: -0.000460579496909797
+projection_parameters:
+   fx: 1195.0521207906766
+   fy: 1182.9630662142304
+   cx: 1002.6733832886946
+   cy: 750.2384365311531
+
+# T_cam_imu in the Kalibr file is R_CtoI and p_CinI, i.e. the camera pose in
+# the IMU/body frame expected by VINS-Mono (imu^R_cam, imu^T_cam).
+estimate_extrinsic: 0
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [0.999904, -0.00950044, -0.01008596,
+          -0.00936455, -0.99986587, 0.01343674,
+          -0.01021226, -0.013341, -0.99985885]
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [-0.05652382, -0.00246098, -0.08110802]
+
+# Feature tracker. These follow the reviewed GeoVINS configuration while
+# retaining the current VINS-Mono forward/backward-flow and RANSAC controls.
+max_cnt: 200
+min_dist: 25
+freq: 10
+F_threshold: 1.0
+reject_feature: 1
+flow_back: 1
+show_track: 1
+equalize: 1
+
+# Optional VINS-Fusion-compatible zero-mean initial Ba/Bg prior.
+use_initial_bias_prior: 1
+initial_bas_var: 0.01
+initial_bgs_var: 0.01
+failure_detection_enabled: 0
+# Match VINS-Fusion's conservative visual initialization criteria. Set to 0
+# to retain the legacy Mono gate for controlled A/B comparisons.
+strict_initialization_features: 1
+min_long_track_num: 40
+max_new_feature_ratio: 0.5
+fisheye: 0
+
+# Estimator.
+initialization_mode: gnss_assisted
+use_far_weighting: 0
+far_threshold: 0.02
+max_solver_time: 0.04
+max_num_iterations: 8
+keyframe_parallax: 10.0
+
+# The sequence starts in flight. These deliberately inflated runtime values
+# are inherited from the existing GeoVINS configuration, not fitted to VPR.
+acc_n: 0.12
+gyr_n: 0.03
+acc_w: 0.002
+gyr_w: 0.0003
+g_norm: 9.7981
+
+# Loop closure is disabled: global correction is provided by loose VPR Fusion.
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: ""
+
+# Kalibr time_offset: t_imu = t_cam + td.
+estimate_td: 0
+td: -0.010
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4

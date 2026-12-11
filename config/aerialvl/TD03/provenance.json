@@ -1,0 +1,417 @@
+{
+  "dataset": "aerialvl",
+  "sequence": "TD03",
+  "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03",
+  "selection": "lowest audited online Internal RMSE within the retained method; paired Public from the same run",
+  "historical_metrics": {
+    "fusion_public": {
+      "count": 6784,
+      "rmse": 5.5426900509238175,
+      "mean": 4.844883324866053,
+      "median": 4.695713252700207,
+      "std": 2.6923072946906945,
+      "min": 0.02441197123431675,
+      "max": 15.471405750614238,
+      "p90": 7.918759953570261,
+      "p95": 10.277882257357355,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679121905.1865,
+      "last_timestamp": 1679122809.5865,
+      "moving_count": 6742,
+      "mean_speed_mps": 7.68961034636896,
+      "along_mean_m": -3.1299067228766564,
+      "along_rmse_m": 4.717946686428297,
+      "cross_mean_m": -0.5605339002615605,
+      "cross_rmse_m": 2.915829991732156,
+      "error_speed_correlation": -0.007361278308756979
+    },
+    "fusion_internal": {
+      "count": 6781,
+      "rmse": 5.246073844167217,
+      "mean": 4.629840145066071,
+      "median": 4.508576004324441,
+      "std": 2.4669558183295437,
+      "min": 0.055636343955482795,
+      "max": 15.47217793590731,
+      "p90": 7.494518931394089,
+      "p95": 9.4963773479384,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679121905.5865,
+      "last_timestamp": 1679122809.5865,
+      "moving_count": 6739,
+      "mean_speed_mps": 7.689668493332372,
+      "along_mean_m": -3.2548384197243854,
+      "along_rmse_m": 4.411532539473784,
+      "cross_mean_m": -0.41036566888207326,
+      "cross_rmse_m": 2.8449604859510202,
+      "error_speed_correlation": -0.017603620597870323
+    }
+  },
+  "current_code_complete_1x_validated": false,
+  "default_pin_reference": "496d510",
+  "files": {
+    "vins_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/vins_config.yaml",
+      "source_sha256": "f3aeaa45e8c94d1537b1df563d46b7ad9cf2402581cefe447d920ddfeee1fcbc",
+      "changes": {
+        "path_and_backend_updates": {
+          "output_path": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/vio"
+        }
+      },
+      "migrated_sha256": "899540a33339b0eb48dba85d5cf350ec20f498088e88e9b64c5e2f82a97f5e11"
+    },
+    "query_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/query_config.yaml",
+      "source_sha256": "234ca45804dffab1c3d3b5932216acbd4e1f063f4ba2aa29ad585140035478cd",
+      "changes": {
+        "path_and_backend_updates": {
+          "vins_config_file": "$(find vins_vpr_config)/aerialvl/TD03/vins_config.yaml",
+          "preprocessing_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/query_preprocessing.tsv"
+        }
+      },
+      "migrated_sha256": "f8af4f7a0991f4c1ff386c6d245feefe8338e78ad3f7db8caf492026ab85dbd2"
+    },
+    "vpr_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/vpr_config.yaml",
+      "source_sha256": "52ebfc6609795d4c07a9ddf06e6ea52f062e77821793f4ba127df573fd2aca23",
+      "changes": {
+        "removed_obsolete_keys": [
+          "center_file",
+          "global_spatial_clustering_enabled"
+        ],
+        "path_and_backend_updates": {
+          "diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/retrieval_candidates.tsv",
+          "database_manifest": "$(find vins_vpr_config)/../weights/dino/lingshan_database/database_manifest.json",
+          "dino_engine_file": "$(find vins_vpr_config)/../weights/dino/dino_key9_s4_fp32.engine",
+          "vpr_config_id": "aerialvl-side200m-dino-key9-s4-vlad32-trt-v1-position"
+        }
+      },
+      "migrated_sha256": "29e762272582e816792277b3453548e6eaab4d96e56d78f92ab912b025c7f5bd"
+    },
+    "matcher_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/matcher_config.yaml",
+      "source_sha256": "22158c5e420af24d2c80ae76add362fa3d67792719aca4ee5be7ff083edfdf07",
+      "changes": {
+        "path_and_backend_updates": {
+          "candidate_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/matcher_candidates.tsv",
+          "raw_match_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/matcher_match_points.tsv",
+          "superpoint_onnx": "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.onnx",
+          "superpoint_engine": "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.engine",
+          "lightglue_onnx": "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.onnx",
+          "lightglue_engine": "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.engine"
+        }
+      },
+      "migrated_sha256": "fd05bdeb1265975db68d68da9f740243a7cea2d214f5b90895cbb69a8361307b"
+    },
+    "fusion_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/fusion_config.yaml",
+      "source_sha256": "b029fdd079fc071dbc1400c79b9787859a44bdbb86453cb9c1695f89f3f440b4",
+      "changes": {
+        "unified_recovery_overrides_20261023": {
+          "window_scale_optimization_enabled": {
+            "previous": false,
+            "current": true
+          },
+          "requires_new_complete_live_1x": true,
+          "historical_metrics_reusable_for_new_mode": false
+        },
+        "explicit_inherited_values": {
+          "weak_principal_support_factor_covariance_inflation": 1.0,
+          "vio_translation_scale_min": 0.5,
+          "vio_translation_scale_max": 2.0,
+          "window_scale_optimization_enabled": false,
+          "routine_window_scale_optimization_enabled": true
+        },
+        "removed_obsolete_keys": [
+          "sim2_recovery_enabled"
+        ],
+        "path_and_backend_updates": {
+          "fused_result_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/fusion_public.txt",
+          "internal_result_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/fusion_internal.txt",
+          "diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/fusion_diagnostics.tsv",
+          "pose_graph_optimization_audit_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD03/optimization_audit.tsv"
+        }
+      },
+      "migrated_sha256": "7afe99e7cc6d01bc5bdfb3547468a62b373a7bb43c9feafd7e0b9cd4d2572e17"
+    }
+  },
+  "migration_notes": [
+    "I/O paths moved out of historical archives.",
+    "Retrieval migrated to the current TensorRT schema-2 database; removed spatial clustering is not restored.",
+    "Historical metrics describe the source run, not a newly validated current-code result.",
+    "2026-10-23: explicitly migrated window_scale_optimization_enabled from false to true after removal of legacy recovery commits. The source archive and experimental YAML remain read-only; historical accuracy is not a result for the new mode and a new full live 1x validation is required."
+  ],
+  "graph_mode": "per-node time-varying scale",
+  "historical_graph_mode": "historical external-scale graph",
+  "schema_version": 2,
+  "updated": "2026-10-25",
+  "parameter_source_archive": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03",
+  "parameter_source_metrics": {
+    "fusion_public": {
+      "count": 6784,
+      "rmse": 5.5426900509238175,
+      "mean": 4.844883324866053,
+      "median": 4.695713252700207,
+      "std": 2.6923072946906945,
+      "min": 0.02441197123431675,
+      "max": 15.471405750614238,
+      "p90": 7.918759953570261,
+      "p95": 10.277882257357355,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679121905.1865,
+      "last_timestamp": 1679122809.5865,
+      "moving_count": 6742,
+      "mean_speed_mps": 7.68961034636896,
+      "along_mean_m": -3.1299067228766564,
+      "along_rmse_m": 4.717946686428297,
+      "cross_mean_m": -0.5605339002615605,
+      "cross_rmse_m": 2.915829991732156,
+      "error_speed_correlation": -0.007361278308756979
+    },
+    "fusion_internal": {
+      "count": 6781,
+      "rmse": 5.246073844167217,
+      "mean": 4.629840145066071,
+      "median": 4.508576004324441,
+      "std": 2.4669558183295437,
+      "min": 0.055636343955482795,
+      "max": 15.47217793590731,
+      "p90": 7.494518931394089,
+      "p95": 9.4963773479384,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679121905.5865,
+      "last_timestamp": 1679122809.5865,
+      "moving_count": 6739,
+      "mean_speed_mps": 7.689668493332372,
+      "along_mean_m": -3.2548384197243854,
+      "along_rmse_m": 4.411532539473784,
+      "cross_mean_m": -0.41036566888207326,
+      "cross_rmse_m": 2.8449604859510202,
+      "error_speed_correlation": -0.017603620597870323
+    }
+  },
+  "evaluation_protocol": {
+    "error": "horizontal ENU Euclidean trajectory error",
+    "time_support": "after each run global initialization and within GT support",
+    "sampling": "native output timestamps",
+    "alignment": "none",
+    "timestamp_offset_sec": 0,
+    "internal": "online fusion_internal.txt; never retrospective fusion_internal_final.txt",
+    "selection": "lowest audited online Internal RMSE within the retained method; paired Public from the same run"
+  },
+  "selected_metrics": {
+    "fusion_public": {
+      "count": 6784,
+      "rmse": 5.5426900509238175,
+      "mean": 4.844883324866053,
+      "median": 4.695713252700207,
+      "std": 2.6923072946906945,
+      "min": 0.02441197123431675,
+      "max": 15.471405750614238,
+      "p90": 7.918759953570261,
+      "p95": 10.277882257357355,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679121905.1865,
+      "last_timestamp": 1679122809.5865,
+      "moving_count": 6742,
+      "mean_speed_mps": 7.68961034636896,
+      "along_mean_m": -3.1299067228766564,
+      "along_rmse_m": 4.717946686428297,
+      "cross_mean_m": -0.5605339002615605,
+      "cross_rmse_m": 2.915829991732156,
+      "error_speed_correlation": -0.007361278308756979
+    },
+    "fusion_internal": {
+      "count": 6781,
+      "rmse": 5.246073844167217,
+      "mean": 4.629840145066071,
+      "median": 4.508576004324441,
+      "std": 2.4669558183295437,
+      "min": 0.055636343955482795,
+      "max": 15.47217793590731,
+      "p90": 7.494518931394089,
+      "p95": 9.4963773479384,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679121905.5865,
+      "last_timestamp": 1679122809.5865,
+      "moving_count": 6739,
+      "mean_speed_mps": 7.689668493332372,
+      "along_mean_m": -3.2548384197243854,
+      "along_rmse_m": 4.411532539473784,
+      "cross_mean_m": -0.41036566888207326,
+      "cross_rmse_m": 2.8449604859510202,
+      "error_speed_correlation": -0.017603620597870323
+    }
+  },
+  "selected_result_is_current_code": false,
+  "validation_flag_definition": "selected_result_is_current_code and current_code_complete_1x_validated describe the selected result on frozen source/build 6384b1f; current_configuration_complete_1x_validated separately describes the sequence-root YAML.",
+  "current_configuration_complete_1x_validated": true,
+  "current_configuration_validation_ref": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+  "current_configuration_status": "complete_original_sensor_live1x_audited",
+  "latest_validation": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/TD03",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 5.677167475500818,
+    "internal_rmse_m": 5.499011889960359,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": true,
+    "corresponding_configuration_run_count": 2,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "event_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/FINAL_REPORT.md",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/TD03/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 52.1958441734314,
+    "recovery_commit_count": 2,
+    "end_recovery_or_probe_active": false
+  },
+  "selection_evidence": [
+    "/home/bds/vio_vpr_ws/experiment_archive/best_results_20261024/config_before_update/aerialvl/TD03/provenance.json",
+    "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/test_metadata.txt"
+  ],
+  "selected_metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/best_results_20261024/config_before_update/aerialvl/TD03/provenance.json",
+  "selection_notes": [
+    "历史最优使用外部尺度图；当前配置使用逐节点时变尺度图。2026-10-25 已完成当前实现完整 1× 调参验证，见 latest_validation；当前候选尚未达到历史在线 Internal 5.246 m。",
+    "另一组 Public 更低（5.485 m），但其 Internal 为 5.338 m，因此不与本行的 5.246 m 拼接。"
+  ],
+  "numeric_yaml_changes_this_update": {
+    "fusion_config.yaml": {
+      "window_log_scale_random_walk_per_sqrt_s": {
+        "previous_yaml_value": null,
+        "previous_effective_default": 0.12,
+        "current": 0.02
+      },
+      "tracking_commit_max_translation_m": {
+        "previous_yaml_value": null,
+        "previous_parameter_default": 0.0,
+        "previous_effective_budget_m": 5.0,
+        "current": 8.0
+      }
+    }
+  },
+  "selected_result_runtime_files": {
+    "vins_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/vins_config.yaml",
+      "bytes": 3035,
+      "sha256": "f3aeaa45e8c94d1537b1df563d46b7ad9cf2402581cefe447d920ddfeee1fcbc"
+    },
+    "query_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/query_config.yaml",
+      "bytes": 1068,
+      "sha256": "234ca45804dffab1c3d3b5932216acbd4e1f063f4ba2aa29ad585140035478cd"
+    },
+    "vpr_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/vpr_config.yaml",
+      "bytes": 1021,
+      "sha256": "52ebfc6609795d4c07a9ddf06e6ea52f062e77821793f4ba127df573fd2aca23"
+    },
+    "matcher_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/matcher_config.yaml",
+      "bytes": 2350,
+      "sha256": "22158c5e420af24d2c80ae76add362fa3d67792719aca4ee5be7ff083edfdf07"
+    },
+    "fusion_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td03_archive_1x_1004/TD_03/runtime/fusion_config.yaml",
+      "bytes": 2768,
+      "sha256": "b029fdd079fc071dbc1400c79b9787859a44bdbb86453cb9c1695f89f3f440b4"
+    }
+  },
+  "compact_archive": "/home/bds/vio_vpr_ws/experiment_archive/best_results_20261024/selected_runs/aerialvl/TD03",
+  "validation_history": [
+    {
+      "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/td03_scale_response_tuning_20261025/TD03_rw002_commit8_live1x",
+      "public_rmse_m": 5.677176067835976,
+      "internal_rmse_m": 5.499095316112394,
+      "internal_max_error_m": 22.322814578908588,
+      "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+      "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+      "formal_complete_live1x": true,
+      "same_configuration_repeat_completed": false,
+      "same_timestamp_all_matcher_valid_count": 1536,
+      "same_timestamp_vpr_rmse_m": 5.556806482839045,
+      "same_timestamp_online_internal_rmse_m": 5.0684753320745335,
+      "window_log_scale_random_walk_per_sqrt_s": 0.02,
+      "tracking_commit_max_translation_m": 8.0,
+      "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/td03_scale_response_tuning_20261025/final_comparison/TD03_rw002_commit8_live1x/summary.json",
+      "event_evidence": "/home/bds/vio_vpr_ws/experiment_archive/td03_scale_response_tuning_20261025/final_comparison/analysis.json",
+      "limitations": [
+        "参数配置控制变量成立，但在线 VIO/Matcher 输出并不完全相同，包含前端运行差异与闭环反馈。",
+        "8 m 组总 RMSE 略低，但最大误差高于 5 m 组，758–767 s 仍有准确观测被隔离；不能声称完全根治。",
+        "历史最优仍属于旧实现，未用本轮较差的数值覆盖历史最佳。"
+      ],
+      "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/td03_scale_response_tuning_20261025/FINAL_INTEGRITY.json",
+      "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/td03_scale_response_tuning_20261025/TD03_rw002_commit8_live1x/runtime",
+      "parameter_values_match_tested_runtime": true,
+      "global_initialization_sec": 52.195844411849976
+    }
+  ],
+  "current_algorithm_source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+  "current_version_best": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/TD03",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 5.677167475500818,
+    "internal_rmse_m": 5.499011889960359,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": true,
+    "corresponding_configuration_run_count": 2,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "event_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/FINAL_REPORT.md",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/TD03/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 52.1958441734314,
+    "recovery_commit_count": 2,
+    "end_recovery_or_probe_active": false
+  },
+  "configuration_changes_this_archive": {
+    "algorithm_parameters_changed": false,
+    "snapshot_only": true,
+    "preserved_prior_td03_tuning": true
+  },
+  "recommended_configuration": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/TD03",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 5.677167475500818,
+    "internal_rmse_m": 5.499011889960359,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": true,
+    "corresponding_configuration_run_count": 2,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/AUDIT_SUMMARY.json",
+    "event_evidence": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/FINAL_REPORT.md",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/remaining_formal_live1x_20261025/TD03/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 52.1958441734314,
+    "recovery_commit_count": 2,
+    "end_recovery_or_probe_active": false,
+    "repeatability": "Two complete same-configuration runs reproduce TD03 to <0.0001 m RMSE.",
+    "scope": "Current-source validation; historical selected archive remains unchanged."
+  }
+}

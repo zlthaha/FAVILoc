@@ -1,0 +1,20 @@
+schema_version: 1
+coordinate_frame: ecef
+trajectory_format: tum_xyz_quaternion
+enu_origin: first_ground_truth_position
+datasets:
+  aerialvl:
+    sequences:
+      TD01: groundtruth/aerialvl/TD01/trajectory_ecef_tum.txt
+      TD02: groundtruth/aerialvl/TD02/trajectory_ecef_tum.txt
+      TD03: groundtruth/aerialvl/TD03/trajectory_ecef_tum.txt
+      TD04: groundtruth/aerialvl/TD04/trajectory_ecef_tum.txt
+      TD05: groundtruth/aerialvl/TD05/trajectory_ecef_tum.txt
+      TD06: groundtruth/aerialvl/TD06/trajectory_ecef_tum.txt
+      TD07: groundtruth/aerialvl/TD07/trajectory_ecef_tum.txt
+      TD08: groundtruth/aerialvl/TD08/trajectory_ecef_tum.txt
+      TD10: groundtruth/aerialvl/TD10/trajectory_ecef_tum.txt
+  zhouzhi:
+    sequences:
+      Zhouzhi01: groundtruth/zhouzhi/Zhouzhi01/trajectory_ecef_tum.txt
+      Zhouzhi02: groundtruth/zhouzhi/Zhouzhi02/trajectory_ecef_tum.txt
