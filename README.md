@@ -134,10 +134,10 @@ IMU measurements, calibration reports and reference trajectories.
 
 Download links for the Zhouzhi flight dataset:
 
-| Provider | Download link |
-|---|---|
-| Baidu Netdisk (百度网盘) | To be added |
-| Quark Drive (夸克网盘) | To be added |
+| Provider | Download link | Access code |
+|---|---|---|
+| Baidu Netdisk (百度网盘) | [Download dataset](https://pan.baidu.com/s/1OO9CtKA9ejzM73tYnRM5TA?pwd=FAVI) | `FAVI` |
+| Quark Drive (夸克网盘) | [Download dataset](https://pan.quark.cn/s/d94ecca99bdb?pwd=6xZT) | `6xZT` |
 
 <a name="quick-start"></a>
 
