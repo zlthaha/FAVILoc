@@ -75,9 +75,11 @@ ROS 1 Noetic 请使用 [`master`](https://github.com/zlthaha/FAVILoc/tree/master
 </p>
 
 <p align="center">
-  <a href="support_files/images/zhouzhi_trajectory_comparison.png"><img src="support_files/images/zhouzhi_trajectory_comparison.png" width="760" alt="Zhouzhi01 和 Zhouzhi02 的水平轨迹对比"></a>
+  <a href="support_files/images/zhouzhi_trajectory_satellite_comparison.png"><img src="support_files/images/zhouzhi_trajectory_satellite_comparison.png" width="760" alt="叠加于卫星底图的 Zhouzhi01 和 Zhouzhi02 水平轨迹对比"></a>
   <br>
-  <em>Zhouzhi01 与 Zhouzhi02：融合、VIO 与参考轨迹的对比。</em>
+  <em>Zhouzhi01 与 Zhouzhi02：融合、VIO 与参考轨迹的对比。底图来源：Google 卫星影像。</em>
+  <br>
+  <a href="support_files/images/zhouzhi_trajectory_comparison.png">查看无底图版本</a>
 </p>
 
 运行来源和历史结果见[机器可读索引](config/sequence_index.json)与[完整结果索引](config/RESULTS.md)。
