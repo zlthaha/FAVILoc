@@ -1,0 +1,18 @@
+<launch>
+  <arg name="config_path"
+       default="$(find vins_vpr_config)/aerialvl/TD10/vins_config.yaml"/>
+  <arg name="republish_compressed" default="true"/>
+
+  <!-- TD_10 stores CompressedImage only. Preserve its header stamp while
+       exposing the raw Image topic consumed by VINS-Mono. -->
+  <node if="$(arg republish_compressed)"
+        pkg="image_transport"
+        type="republish"
+        name="aerialvl_td10_image_republish"
+        output="screen"
+        args="compressed in:=/camera_array/cam0/image_raw raw out:=/camera_array/cam0/image_raw"/>
+
+  <include file="$(find vins_estimator)/launch/zhouzhi.launch">
+    <arg name="config_path" value="$(arg config_path)"/>
+  </include>
+</launch>

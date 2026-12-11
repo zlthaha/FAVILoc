@@ -1,0 +1,295 @@
+{
+  "dataset": "aerialvl",
+  "sequence": "TD02",
+  "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024",
+  "selection": "lowest audited online Internal RMSE within the retained method; paired Public from the same run",
+  "historical_metrics": {
+    "fusion_public": {
+      "count": 6406,
+      "rmse_m": 4.6170913955416655,
+      "median_m": 4.135969776302743,
+      "mean_m": 4.1299809670609005,
+      "p95_m": 6.3727552210541525,
+      "max_m": 17.443118425961213,
+      "rmse": 4.6170913955416655
+    },
+    "fusion_internal": {
+      "count": 6403,
+      "rmse_m": 4.6106917673506,
+      "median_m": 4.142608697726431,
+      "mean_m": 4.122617064769622,
+      "p95_m": 6.419467680438464,
+      "max_m": 17.453827519635052,
+      "rmse": 4.6106917673506
+    }
+  },
+  "current_code_complete_1x_validated": false,
+  "default_pin_reference": "496d510",
+  "files": {
+    "vins_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td02_final_freq10_1x_1011/runtime/vins_config.yaml",
+      "source_sha256": "f95eee9c7ee9561cd61ecd0ca9cbe7e0676f233dd03383a06c5d31da3aa02323",
+      "changes": {
+        "path_and_backend_updates": {
+          "output_path": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/vio"
+        }
+      },
+      "migrated_sha256": "69357c6a029ae71687509c6d4104e9d7e69ab50c03b88151f202c41abd19512a"
+    },
+    "query_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td02_final_freq10_1x_1011/runtime/query_config.yaml",
+      "source_sha256": "1babe39ce1f809f2b1e2d1468f45a3a48bebc2c046828bd47bdf38088cdc6c10",
+      "changes": {
+        "path_and_backend_updates": {
+          "vins_config_file": "$(find vins_vpr_config)/aerialvl/TD02/vins_config.yaml",
+          "preprocessing_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/query_preprocessing.tsv"
+        }
+      },
+      "migrated_sha256": "3071f1b72f916575dcf7496f9f0fd452d05176d6482c9bf97b0a48940eaa7a7f"
+    },
+    "vpr_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td02_final_freq10_1x_1011/runtime/vpr_config.yaml",
+      "source_sha256": "ca20d22e005276538c0a7075f35886cda043bcc336d8b4c74c7cda592c10a81c",
+      "changes": {
+        "removed_obsolete_keys": [
+          "center_file",
+          "global_spatial_clustering_enabled"
+        ],
+        "path_and_backend_updates": {
+          "diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/retrieval_candidates.tsv",
+          "database_manifest": "$(find vins_vpr_config)/../weights/dino/lingshan_database/database_manifest.json",
+          "dino_engine_file": "$(find vins_vpr_config)/../weights/dino/dino_key9_s4_fp32.engine",
+          "vpr_config_id": "aerialvl-side200m-dino-key9-s4-vlad32-trt-v1-position"
+        }
+      },
+      "migrated_sha256": "26e4747b5af0c83ae3f1d4148eb4287a96af0c725c84f6a675da2acc3202b2c8"
+    },
+    "matcher_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td02_final_freq10_1x_1011/runtime/matcher_config.yaml",
+      "source_sha256": "e30648b8771b284e99c51baa2b7ba63cbe6c6ec683b4181e1b63d03d1343c68c",
+      "changes": {
+        "path_and_backend_updates": {
+          "candidate_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/matcher_candidates.tsv",
+          "raw_match_diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/matcher_match_points.tsv",
+          "superpoint_onnx": "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.onnx",
+          "superpoint_engine": "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.engine",
+          "lightglue_onnx": "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.onnx",
+          "lightglue_engine": "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.engine"
+        }
+      },
+      "migrated_sha256": "a7ac70237b5b0b3125c69b9f9776c8cc199060cda3d6267a0c141a0210d88895"
+    },
+    "fusion_config.yaml": {
+      "source": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td02_final_freq10_1x_1011/runtime/fusion_config.yaml",
+      "source_sha256": "0503359da1a072d142d8dd83973cfbb2e77dd8111bd009ffad28433d30af558a",
+      "changes": {
+        "explicit_inherited_values": {
+          "vio_translation_scale_min": 0.5,
+          "vio_translation_scale_max": 2.0,
+          "window_scale_optimization_enabled": true,
+          "routine_window_scale_optimization_enabled": true
+        },
+        "removed_obsolete_keys": [],
+        "path_and_backend_updates": {
+          "fused_result_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/fusion_public.txt",
+          "internal_result_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/fusion_internal.txt",
+          "diagnostics_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/fusion_diagnostics.tsv",
+          "pose_graph_optimization_audit_file": "/home/bds/vio_vpr_ws/src/vins-vpr-loose-coupling/output/aerialvl/TD02/optimization_audit.tsv"
+        }
+      },
+      "migrated_sha256": "9d7137069b38910166ed3110401e216e2298b58c72ad1ed0a44d5afe10a676fd"
+    }
+  },
+  "migration_notes": [
+    "I/O paths moved out of historical archives.",
+    "Retrieval migrated to the current TensorRT schema-2 database; removed spatial clustering is not restored.",
+    "Historical metrics describe the source run, not a newly validated current-code result."
+  ],
+  "graph_mode": "per-node time-varying scale",
+  "schema_version": 2,
+  "updated": "2026-10-25",
+  "parameter_source_archive": "/home/bds/vio_vpr_ws/experiment_archive/vins-vpr-output-20261019/fusion_cases/td02_final_freq10_1x_1011",
+  "parameter_source_metrics": {
+    "fusion_public": {
+      "count": 6396,
+      "rmse": 5.780142705025511,
+      "mean": 4.693411690513063,
+      "median": 4.201256330200365,
+      "std": 3.3737125535254098,
+      "min": 0.18321971415027768,
+      "max": 25.243637374801565,
+      "p90": 5.834268113199941,
+      "p95": 10.260757541728564,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679113329.3566,
+      "last_timestamp": 1679113968.8566,
+      "moving_count": 6364,
+      "mean_speed_mps": 7.5805259295891965,
+      "along_mean_m": -2.6056070159290963,
+      "along_rmse_m": 4.993354864296405,
+      "cross_mean_m": -0.21141695121536247,
+      "cross_rmse_m": 2.928373985011924,
+      "error_speed_correlation": 0.06225700079150077
+    },
+    "fusion_internal": {
+      "count": 6392,
+      "rmse": 5.7790270301064135,
+      "mean": 4.692421962055504,
+      "median": 4.195346876126404,
+      "std": 3.3731779592425486,
+      "min": 0.22518801351794418,
+      "max": 25.2436373810981,
+      "p90": 5.796320629213319,
+      "p95": 10.166328393295315,
+      "offset_sec": 0.0,
+      "scale": 1.0,
+      "yaw_deg": 0.0,
+      "translation_east_m": 0.0,
+      "translation_north_m": 0.0,
+      "first_timestamp": 1679113329.7566,
+      "last_timestamp": 1679113968.8566,
+      "moving_count": 6360,
+      "mean_speed_mps": 7.57958125647034,
+      "along_mean_m": -2.633435874866436,
+      "along_rmse_m": 4.9857220133182025,
+      "cross_mean_m": -0.1806671660141924,
+      "cross_rmse_m": 2.93950260180678,
+      "error_speed_correlation": 0.06263544953553475
+    }
+  },
+  "evaluation_protocol": {
+    "error": "horizontal ENU Euclidean trajectory error",
+    "time_support": "after each run global initialization and within GT support",
+    "sampling": "native output timestamps",
+    "alignment": "none",
+    "timestamp_offset_sec": 0,
+    "internal": "online fusion_internal.txt; never retrospective fusion_internal_final.txt",
+    "selection": "lowest audited online Internal RMSE within the retained method; paired Public from the same run"
+  },
+  "selected_metrics": {
+    "fusion_public": {
+      "count": 6406,
+      "rmse_m": 4.6170913955416655,
+      "median_m": 4.135969776302743,
+      "mean_m": 4.1299809670609005,
+      "p95_m": 6.3727552210541525,
+      "max_m": 17.443118425961213,
+      "rmse": 4.6170913955416655
+    },
+    "fusion_internal": {
+      "count": 6403,
+      "rmse_m": 4.6106917673506,
+      "median_m": 4.142608697726431,
+      "mean_m": 4.122617064769622,
+      "p95_m": 6.419467680438464,
+      "max_m": 17.453827519635052,
+      "rmse": 4.6106917673506
+    }
+  },
+  "selected_result_is_current_code": false,
+  "validation_flag_definition": "selected_result_is_current_code and current_code_complete_1x_validated describe the selected result on frozen source/build 6384b1f; current_configuration_complete_1x_validated separately describes the sequence-root YAML.",
+  "latest_validation": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/TD02_current_head_live1x",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 4.617220802277449,
+    "internal_rmse_m": 4.610773027707891,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": false,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/evaluation/TD02/TD02_current_head_live1x/summary.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/FINAL_INTEGRITY.json",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/TD02_current_head_live1x/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 17.697377920150757
+  },
+  "selection_evidence": [
+    "/home/bds/vio_vpr_ws/experiment_archive/best_results_20261024/config_before_update/aerialvl/TD02/provenance.json",
+    "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/evaluation/summary.json",
+    "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/manifest.json",
+    "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/evaluation/TD02_recovery_corridor_live1x_1024/summary.json"
+  ],
+  "selected_metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/evaluation/TD02_recovery_corridor_live1x_1024/summary.json",
+  "selection_notes": [
+    "五份 YAML 的算法参数与本次实际运行一致，仅输出和引用路径不同；本行已在当前恢复走廊版本完整 1×验证。"
+  ],
+  "numeric_yaml_changes_this_update": {},
+  "selected_result_runtime_files": {
+    "vins_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/runtime/vins_config.yaml",
+      "bytes": 2773,
+      "sha256": "f8e93c90fd4daf9f7cf65c3367bc2de834c625d293aa48c96ffcc75c19a0bfa6"
+    },
+    "query_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/runtime/query_config.yaml",
+      "bytes": 860,
+      "sha256": "dbbca10873e35b84ee2d917d45c395e4db4c152d07e2001870656a973ec6f467"
+    },
+    "vpr_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/runtime/vpr_config.yaml",
+      "bytes": 921,
+      "sha256": "6b0f4a6dc179507f11ff5e687d8e68e35049f22bf1729623aa61822ba1a7d004"
+    },
+    "matcher_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/runtime/matcher_config.yaml",
+      "bytes": 2164,
+      "sha256": "0a08c78355fb3b461f061a71209a9f4e8932c850d1fd85fc967076ef6f301ecd"
+    },
+    "fusion_config.yaml": {
+      "path": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/runtime/fusion_config.yaml",
+      "bytes": 3566,
+      "sha256": "e7b9f3852fb148ce6aa944819009cd99c799e5f010be3e2b56c539449b6b1ade"
+    }
+  },
+  "compact_archive": "/home/bds/vio_vpr_ws/experiment_archive/best_results_20261024/selected_runs/aerialvl/TD02",
+  "validation_history": [
+    {
+      "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024",
+      "public_rmse_m": 4.6170913955416655,
+      "internal_rmse_m": 4.6106917673506,
+      "code_scope": "2026-10-24 当前恢复走廊版本",
+      "formal_complete_live1x": true,
+      "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/recovery_simplification_20261023_SE9JDT/TD02_recovery_corridor_live1x_1024/evaluation/TD02_recovery_corridor_live1x_1024/summary.json"
+    }
+  ],
+  "current_algorithm_source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+  "current_version_best": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/TD02_current_head_live1x",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 4.617220802277449,
+    "internal_rmse_m": 4.610773027707891,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": false,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/evaluation/TD02/TD02_current_head_live1x/summary.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/FINAL_INTEGRITY.json",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/TD02_current_head_live1x/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 17.697377920150757
+  },
+  "current_configuration_complete_1x_validated": true,
+  "configuration_changes_this_archive": {
+    "algorithm_parameters_changed": false,
+    "snapshot_only": true,
+    "preserved_prior_td03_tuning": false
+  },
+  "recommended_configuration": {
+    "archive_source": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/TD02_current_head_live1x",
+    "source_head": "6384b1f4433468645976d4a7f4f986fae9835c86",
+    "public_rmse_m": 4.617220802277449,
+    "internal_rmse_m": 4.610773027707891,
+    "code_scope": "6384b1f，当前恢复隔离与训练/留出实现；逐节点时变尺度图",
+    "formal_complete_live1x": true,
+    "same_configuration_repeat_completed": false,
+    "metric_evidence": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/evaluation/TD02/TD02_current_head_live1x/summary.json",
+    "audit_evidence": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/FINAL_INTEGRITY.json",
+    "configuration_snapshot": "/home/bds/vio_vpr_ws/experiment_archive/formal_revalidation_phase2_20261024/TD02_current_head_live1x/runtime",
+    "parameter_values_match_tested_runtime": true,
+    "global_initialization_sec": 17.697377920150757,
+    "repeatability": "One corresponding complete live1x run; repeat variance not measured.",
+    "scope": "Current-source 6384b1f best; historical selection separate unless explicitly replaced."
+  }
+}

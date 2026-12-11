@@ -1,0 +1,19 @@
+<launch>
+  <arg name="dataset" default="aerialvl"/>
+  <arg name="sequence" default="TD01"/>
+  <arg name="config_dir" default="$(find vins_vpr_config)/$(arg dataset)/$(arg sequence)"/>
+  <arg name="republish_compressed" default="$(eval arg('dataset') == 'aerialvl')"/>
+
+  <node if="$(arg republish_compressed)" pkg="image_transport" type="republish"
+        name="vins_vpr_image_republish" output="screen"
+        args="compressed in:=/camera_array/cam0/image_raw raw out:=/camera_array/cam0/image_raw"/>
+  <node pkg="feature_tracker" type="feature_tracker" name="feature_tracker" output="screen">
+    <param name="config_file" value="$(arg config_dir)/vins_config.yaml"/>
+    <param name="vins_folder" value="$(find vins_vpr_config)/../"/>
+    <param name="fisheye_mask" value="$(find vins_vpr_config)/fisheye_mask.jpg"/>
+  </node>
+  <node pkg="vins_estimator" type="vins_estimator" name="vins_estimator" output="screen">
+    <param name="config_file" value="$(arg config_dir)/vins_config.yaml"/>
+    <param name="vins_folder" value="$(find vins_vpr_config)/../"/>
+  </node>
+</launch>

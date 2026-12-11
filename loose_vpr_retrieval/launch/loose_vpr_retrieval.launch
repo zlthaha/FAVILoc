@@ -1,0 +1,16 @@
+<launch>
+  <arg name="config" default="$(find vins_vpr_config)/zhouzhi/Zhouzhi01/vpr_config.yaml"/>
+  <!-- Use an interpreter with torch/TensorRT and the sourced ROS Python path.
+       Override through environment variables or explicit launch arguments. -->
+  <arg name="python_executable" default="$(optenv VPR_PYTHON python3)"/>
+  <arg name="tensorrt_library_dir" default="$(optenv TENSORRT_LIBRARY_DIR /usr/local/cuda/lib64)"/>
+
+  <node pkg="vpr_loose_retrieval"
+        type="loose_vpr_retrieval_node.py"
+        name="loose_vpr_retrieval"
+        output="screen"
+        launch-prefix="$(arg python_executable)">
+    <env name="LD_LIBRARY_PATH" value="$(arg tensorrt_library_dir):/usr/local/cuda/lib64:$(optenv LD_LIBRARY_PATH)"/>
+    <rosparam command="load" file="$(arg config)" subst_value="true"/>
+  </node>
+</launch>

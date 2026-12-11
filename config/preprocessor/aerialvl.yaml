@@ -1,0 +1,35 @@
+# All relative paths are relative to the FAVILoc repository.
+# AerialVL / Lingshan: parameters from the dataset's crop_satellite_affine.py.
+# Override satellite_image with the launch argument when using another machine.
+satellite_image: "/home/bds/Dataset/geoVINS/map_resource/lingshan/map@120.423544838611@36.612825367210@120.489465167295@36.569680220579@.tif"
+database_id: "geovins-lingshan-side200m-v1"
+map_name: "lingshan"
+output_dir: "map_database/AerialVL/lingshan_side200m"
+
+crop_size_m: 200.0
+# Step = crop size / divisor; 2 means 50% overlap along each axis.
+step_divisor: 2.0
+bands: [1, 2, 3]
+# Same convention as the original affine crop script: output = input ** gamma.
+gamma: 1.5
+# 0 preserves native crop dimensions. A positive value creates square PNGs and
+# adjusts the affine transform; DINO and SuperPoint still do their own resizing.
+output_tile_size_px: 0
+
+dino:
+  engine: "weights/dino/dino_key9_s4_fp32.engine"
+  checkpoint: "weights/dino/dino_deitsmall8_pretrain.pth"
+  # Empty: train 32 VLAD centers from this map. Existing compatible NPZ optional.
+  vocabulary: ""
+  sample_step: 10
+  samples_per_image: 512
+  kmeans_iterations: 30
+  seed: 42
+
+superpoint:
+  onnx: "weights/superpoint/superpoint_v1_sim_int32.onnx"
+  engine: "weights/superpoint/superpoint_v1_sim_int32.engine"
+  max_keypoints: 512
+  keypoint_threshold: 0.004
+  remove_borders: 4
+  resize_long_edge: 512

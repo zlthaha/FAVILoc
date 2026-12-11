@@ -1,0 +1,17 @@
+<launch>
+  <arg name="runtime_dir"
+       default="$(find vins_vpr_config)/aerialvl/TD03"/>
+  <arg name="python_executable"
+       default="/home/bds/1_some_app/anaconda3/envs/vpr/bin/python"/>
+
+  <include file="$(find loose_vpr_query)/launch/loose_vpr_local_stack.launch">
+    <arg name="query_config" value="$(arg runtime_dir)/query_config.yaml"/>
+    <arg name="matcher_config" value="$(arg runtime_dir)/matcher_config.yaml"/>
+    <arg name="fusion_config" value="$(arg runtime_dir)/fusion_config.yaml"/>
+  </include>
+
+  <include file="$(find vpr_loose_retrieval)/launch/loose_vpr_retrieval.launch">
+    <arg name="config" value="$(arg runtime_dir)/vpr_config.yaml"/>
+    <arg name="python_executable" value="$(arg python_executable)"/>
+  </include>
+</launch>

@@ -1,0 +1,25 @@
+# GeoVINS/AerialVL TD_03 Query and virtual-nadir preprocessing.
+vins_config_file: "$(find vins_vpr_config)/aerialvl/TD07/vins_config.yaml"
+
+# /frontend_image is published with the exact image timestamp only when the
+# feature packet is handed to VINS.
+image_topic: "/frontend_image"
+vio_odom_topic: "/vins_estimator/odometry"
+extrinsic_topic: "/vins_estimator/extrinsic"
+restart_topic: "/vins_estimator/restart"
+query_topic: "/loose_vpr/query"
+yaw_feedback_topic: "/loose_vpr/measurement"
+preprocessing_diagnostics_file: "/home/bds/vio_vpr_ws/src/FAVILoc/output/aerialvl/TD07/query_preprocessing.tsv"
+
+input_image_is_rectified: false
+query_min_interval_sec: 0.5
+
+# Do not derive an algorithm input from GT. Matcher will initialize the
+# North-up rotation using its reviewed geometric yaw sweep.
+yaw_prior_valid: false
+yaw_prior_deg: 0.0
+yaw_delta_sign: 1.0
+
+odom_history_sec: 5.0
+image_history_sec: 5.0
+image_queue_size: 60

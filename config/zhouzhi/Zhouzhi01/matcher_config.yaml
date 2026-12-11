@@ -1,0 +1,83 @@
+# This ID identifies the shared Zhouzhi 120 m Gaofen tile universe and must
+# exactly match retrieval.  The .sfc index is its local-feature representation.
+database_id: "zhouzhi-gaofen-side120m-v1"
+satellite_cache_index: "/home/bds/Dataset/2026_01_16/gaofen/map_resource/zhouzhi/sat_feature_cache/index.yaml"
+# Authoritative pixel-to-EPSG:32649 affine for every 120 m PNG tile.
+satellite_metadata: "/home/bds/Dataset/2026_01_16/gaofen/map_resource/zhouzhi/map_tiles/side_120m/metadata.yaml"
+
+# SuperPoint/LightGlue weights paths.
+superpoint_onnx: "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.onnx"
+superpoint_engine: "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.engine"
+lightglue_onnx: "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.onnx"
+lightglue_engine: "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.engine"
+
+# ROS topics.
+query_topic: "/loose_vpr/query"
+retrieval_topic: "/loose_vpr/retrieval"
+extrinsic_topic: "/vins_estimator/extrinsic"
+measurement_topic: "/loose_vpr/measurement"
+
+# Per-candidate matcher evidence. This records all candidates actually tested
+# by LightGlue (including candidates discarded by the current single-best
+# policy) and does not change inference or selection behaviour.
+# candidate_diagnostics_file: "/home/bds/vio_vpr_ws/src/VINS-Mono/output/loose_vpr_matcher_candidates_zhouzhi.tsv"
+candidate_diagnostics_file: "/home/bds/vio_vpr_ws/src/FAVILoc/output/zhouzhi/Zhouzhi01/matcher_candidates.tsv"
+# Optional, potentially large one-row-per-LightGlue-match diagnostic output.
+# Set this only for a dedicated offline point-level experiment.
+raw_match_diagnostics_file: "/home/bds/vio_vpr_ws/src/FAVILoc/output/zhouzhi/Zhouzhi01/matcher_match_points.tsv"
+
+# Result-side visualization; image composition runs after the matcher worker
+# completes and therefore does not block SuperPoint/LightGlue inference.
+publish_visualization: true
+vpr_combined_image_topic: "/loose_vpr/visualization/vpr_match"
+visualization_height: 480
+visualization_cache_size: 8 # Maximum number of visualization images to retain in the cache.
+
+# Candidate limits and association caches.
+match_candidate_limit: 3 # Predicted tile plus bounded neighbour fallbacks; stop at the first well-supported result
+global_match_candidate_limit: 3 # Maximum ranked candidates matched for global initialization/recovery
+association_cache_size: 64 # Maximum number of query/retrieval associations retained in the cache
+association_ttl_sec: 2.0 # Maximum time to wait for a complete query/retrieval association before clearing the cache
+extrinsic_history_sec: 10.0 # Retain online camera extrinsic samples in history based on message timestamps
+
+# Without a yaw prior, try unrotated matching first and then the reviewed
+# sweep {-135,-90,-45,45,90,135,180} until a robust affine yaw is found.
+yaw_init_sweep_enabled: true
+yaw_init_fast_accept_inliers: 15 # inliers for a fast-accept yaw initialization
+yaw_init_fast_accept_ratio: 0.45 # inlier ratio for a fast-accept yaw initialization
+
+# Yaw feedback is stricter than an ordinary valid position measurement and
+# must agree across two independently processed queries.
+yaw_init_min_inliers: 15 # Minimum inliers for a valid yaw initialization
+yaw_init_min_inlier_ratio: 0.40 # Minimum inlier ratio for a valid yaw initialization
+yaw_init_max_affine_rmse_px: 10.0 # Maximum affine reprojection RMSE in pixels for a valid yaw initialization
+yaw_init_required_consistent: 2 # Number of consecutive queries that must agree on the same yaw initialization
+yaw_init_max_angle_difference_deg: 10.0 # Maximum angle difference in degrees for a valid yaw initialization
+
+# Asynchronous worker queues and satellite feature cache.
+task_queue_size: 4 # Maximum number of tasks queued for the matcher worker; this does not limit candidates matched per query.
+completed_queue_size: 32 # Maximum completed measurements waiting for ROS publication.
+satellite_lru_size: 2 # Maximum number of decoded satellite .sfc feature tiles retained in the CPU-memory LRU cache; this does not limit candidates matched per query.
+
+# SuperPoint/LightGlue parameters.
+max_keypoints: 512
+keypoint_threshold: 0.004
+remove_borders: 4
+resize_long_edge: 512
+lightglue_match_threshold: 0.20
+
+# Use CLAHE
+query_clahe_enabled: true
+
+# RANSAC and geometric verification parameters.
+min_raw_matches: 12 # LightGlue raw matches
+min_inliers: 12 # Minimum inliers after RANSAC
+min_inlier_ratio: 0.25 # Minimum inlier ratio after RANSAC
+ransac_reprojection_px: 5.0 # RANSAC reprojection error threshold in pixels
+max_reprojection_rmse_px: 8.0 # Maximum reprojection RMSE in pixels
+min_inlier_coverage: 0.02 # Minimum inlier coverage ratio (inlier area / image area)
+
+# Fixed orthophoto/map-registration uncertainty. Homography reprojection error
+# is converted to metres using the metadata affine and added separately.
+map_registration_sigma_m: 2.0 # Map registration uncertainty in metres
+minimum_sigma_m: 2.0 # Minimum uncertainty in metres

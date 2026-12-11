@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>loose_vpr_fusion</name>
+  <version>0.1.0</version>
+  <description>GeographicLib-based robust 2.5D loose VIO/VPR pose-graph fusion.</description>
+  <maintainer email="936712220@qq.com">Zhang Letian</maintainer>
+  <license>GPL-3.0-or-later</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>geometry_msgs</depend>
+  <depend>loose_vpr_common</depend>
+  <depend>nav_msgs</depend>
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>vpr_loose_msgs</depend>
+  <exec_depend>rosbag</exec_depend>
+  <exec_depend>vins_vpr_config</exec_depend>
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <test_depend>rostest</test_depend>
+  <export/>
+</package>

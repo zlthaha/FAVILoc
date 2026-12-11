@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-labelledby="title desc">
+  <title id="title">VIO–VPR system overview</title>
+  <desc id="desc">Images and IMU feed VINS-Mono. Attitude aligns query images; retrieval selects satellite tiles; SuperPoint and LightGlue produce ENU observations. A fixed-lag graph fuses them with VIO relative motion and returns a prediction to retrieval.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>
+  <rect width="1120" height="340" rx="18" fill="#f8fafc"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#0f172a">
+    <text x="32" y="37" font-size="19" font-weight="700">From local motion to map-referenced localization</text>
+    <g stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+      <path d="M212 165H244"/><path d="M426 165H458"/><path d="M640 165H672"/><path d="M854 165H886"/>
+      <path d="M121 126V70H977V126"/>
+      <path d="M977 204V274H549V204" stroke-dasharray="5 4"/>
+    </g>
+    <g stroke-width="1">
+      <rect x="30" y="126" width="182" height="78" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+      <rect x="244" y="126" width="182" height="78" rx="10" fill="#ccfbf1" stroke="#5eead4"/>
+      <rect x="458" y="126" width="182" height="78" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+      <rect x="672" y="126" width="182" height="78" rx="10" fill="#fce7f3" stroke="#f9a8d4"/>
+      <rect x="886" y="126" width="204" height="78" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+    </g>
+    <g text-anchor="middle" font-size="16" font-weight="700">
+      <text x="121" y="157">VINS-Mono</text><text x="335" y="157">Query view</text><text x="549" y="157">Tile retrieval</text><text x="763" y="157">SP + LightGlue</text><text x="988" y="157">Scale-aware Fusion</text>
+    </g>
+    <g text-anchor="middle" font-size="12" fill="#334155">
+      <text x="121" y="181">Images + IMU</text><text x="335" y="181">Gravity alignment</text><text x="549" y="181">Prediction / DINO–VLAD</text><text x="763" y="181">Geometry → ENU position</text><text x="988" y="181">Fixed-lag position, yaw, scale</text>
+      <text x="555" y="62">High-rate VIO relative motion</text>
+      <text x="335" y="226">VIO attitude + camera image</text><text x="763" y="226">Georeferenced satellite tiles</text>
+      <text x="771" y="265">Fused prediction + bounded recovery search</text>
+    </g>
+    <text x="32" y="318" font-size="12" fill="#475569">Global search before alignment · Nearby tiles during tracking · Regional search during recovery</text>
+  </g>
+</svg>

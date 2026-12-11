@@ -1,0 +1,18 @@
+<launch>
+  <arg name="dataset" default="aerialvl"/>
+  <arg name="sequence" default="TD01"/>
+  <arg name="config_dir" default="$(find vins_vpr_config)/$(arg dataset)/$(arg sequence)"/>
+  <arg name="python_executable" default="$(optenv VPR_PYTHON python3)"/>
+  <arg name="tensorrt_library_dir" default="$(optenv TENSORRT_LIBRARY_DIR /usr/local/cuda/lib64)"/>
+
+  <include file="$(find loose_vpr_query)/launch/loose_vpr_local_stack.launch">
+    <arg name="query_config" value="$(arg config_dir)/query_config.yaml"/>
+    <arg name="matcher_config" value="$(arg config_dir)/matcher_config.yaml"/>
+    <arg name="fusion_config" value="$(arg config_dir)/fusion_config.yaml"/>
+  </include>
+  <include file="$(find vpr_loose_retrieval)/launch/loose_vpr_retrieval.launch">
+    <arg name="config" value="$(arg config_dir)/vpr_config.yaml"/>
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="tensorrt_library_dir" value="$(arg tensorrt_library_dir)"/>
+  </include>
+</launch>

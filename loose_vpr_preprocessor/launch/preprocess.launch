@@ -1,0 +1,16 @@
+<launch>
+  <arg name="dataset" default="aerialvl" doc="Preset: aerialvl or zhouzhi"/>
+  <arg name="config" default="$(find vins_vpr_config)/preprocessor/$(arg dataset).yaml"/>
+  <arg name="satellite_image" default="" doc="Optional input GeoTIFF override"/>
+  <arg name="output_override" default=""/>
+  <arg name="python_executable" default="$(optenv VPR_PYTHON python3)"/>
+  <arg name="tensorrt_library_dir" default="$(optenv TENSORRT_LIBRARY_DIR /usr/local/cuda/lib64)"/>
+  <node pkg="loose_vpr_preprocessor" type="preprocess_satellite.py"
+        name="loose_vpr_preprocessor" output="screen" required="true"
+        launch-prefix="$(arg python_executable)">
+    <env name="LD_LIBRARY_PATH" value="$(arg tensorrt_library_dir):$(optenv LD_LIBRARY_PATH)"/>
+    <param name="config" value="$(arg config)"/>
+    <param name="satellite_image" value="$(arg satellite_image)"/>
+    <param name="output_override" value="$(arg output_override)"/>
+  </node>
+</launch>

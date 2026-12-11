@@ -1,0 +1,18 @@
+# Current TensorRT retrieval; original decision parameters come from provenance.json.
+# Global initialization uses raw DINO rank; tracking uses fused-position prediction.
+query_topic: "/loose_vpr/query"
+retrieval_topic: "/loose_vpr/retrieval"
+retrieval_top_k: 10
+diagnostics_file: "/home/bds/vio_vpr_ws/src/FAVILoc/output/aerialvl/TD06/retrieval_candidates.tsv"
+query_clahe_enabled: true
+global_retrieval_interval_sec: 1.0
+fused_position_prediction_enabled: true
+fused_odometry_topic: "/loose_vpr/fusion/internal_odometry"
+fusion_status_topic: "/loose_vpr/fusion/status"
+map_origin_topic: "/loose_vpr/fusion/map_origin"
+prediction_max_tile_distance_m: 90.0
+prediction_max_age_sec: 1.0
+database_id: "geovins-lingshan-side200m-v1"
+vpr_config_id: "aerialvl-side200m-dino-key9-s4-vlad32-trt-v1-position"
+database_manifest: "$(find vins_vpr_config)/../weights/dino/lingshan_database/database_manifest.json"
+dino_engine_file: "$(find vins_vpr_config)/../weights/dino/dino_key9_s4_fp32.engine"

@@ -1,0 +1,9 @@
+<launch>
+  <arg name="config"/>
+  <node pkg="vpr_loose_retrieval"
+        type="loose_vpr_gt_retrieval_node.py"
+        name="loose_vpr_gt_retrieval"
+        output="screen">
+    <rosparam command="load" file="$(arg config)" subst_value="true"/>
+  </node>
+</launch>

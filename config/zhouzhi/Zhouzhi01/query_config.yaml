@@ -1,0 +1,34 @@
+# This bridge reads the camera model from the normal VINS-Mono OpenCV YAML.
+# The online B<-C rotation is associated exactly here for virtual-nadir
+# reprojection and camera-yaw propagation; Matcher independently associates
+# the complete extrinsic snapshot for the published measurement.
+vins_config_file: "$(find vins_vpr_config)/zhouzhi/Zhouzhi01/vins_config.yaml"
+
+# Full-resolution RGB frame published only when feature_tracker also hands the same timestamped feature packet to VINS.
+image_topic: "/frontend_image"
+# VINS odometry topic.
+vio_odom_topic: "/vins_estimator/odometry"
+# VINS extrinsic topic used by Query image geometry and yaw propagation.
+extrinsic_topic: "/vins_estimator/extrinsic"
+# VINS epoch-reset event.  Published by the estimator after failureDetection()
+# or after it relays a feature-tracker restart; do not use /feature_tracker/restart
+# here because the estimator itself subscribes to that frontend topic.
+restart_topic: "/vins_estimator/restart"
+# Query topic.
+query_topic: "/loose_vpr/query"
+# One-shot Matcher feedback used to initialize North-up image rotation.
+yaw_feedback_topic: "/loose_vpr/measurement"
+# Per-query composite-map/remap geometry and timing diagnostics; empty disables it.
+preprocessing_diagnostics_file: "/home/bds/vio_vpr_ws/src/FAVILoc/output/zhouzhi/Zhouzhi01/query_preprocessing.tsv"
+
+input_image_is_rectified: false # Whether /frontend_image pixels are already rectified
+
+query_min_interval_sec: 0.5 # Minimum interval between queries in seconds
+# Set true and fill the counter-clockwise angle that makes the first query image North-up. With false, matcher initializes the angle geometrically.
+yaw_prior_valid: true
+yaw_prior_deg: 0.0
+yaw_delta_sign: 1.0 # Sign of camera-yaw change in the image-rotation convention
+odom_history_sec: 5.0 # Duration of odometry history to keep
+image_history_sec: 5.0 # Duration of image history to keep
+image_queue_size: 60 # Maximum number of images to keep in the queue
+gsd_downsample_factor: 1

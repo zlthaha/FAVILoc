@@ -1,0 +1,6 @@
+<launch>
+  <arg name="config" />
+  <node pkg="loose_vpr_matcher" type="loose_vpr_matcher_node" name="loose_vpr_matcher" output="screen">
+    <rosparam command="load" file="$(arg config)" subst_value="true" />
+  </node>
+</launch>

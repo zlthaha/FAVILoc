@@ -1,0 +1,63 @@
+# Copy this file into a local config and replace all paths and IDs.
+database_id: "replace-with-cache-manifest-id"
+satellite_cache_index: "/absolute/path/to/sat_feature_cache/index.yaml"
+satellite_metadata: "/absolute/path/to/map_tiles/side_120m/metadata.yaml"
+
+# Models and generated TensorRT engines share their module's weights folder.
+superpoint_onnx: "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.onnx"
+superpoint_engine: "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.engine"
+lightglue_onnx: "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.onnx"
+lightglue_engine: "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.engine"
+
+query_topic: "/loose_vpr/query"
+retrieval_topic: "/loose_vpr/retrieval"
+extrinsic_topic: "/vins_estimator/extrinsic"
+measurement_topic: "/loose_vpr/measurement"
+# Empty disables per-candidate TSV diagnostics.
+candidate_diagnostics_file: ""
+# One row per LightGlue match for offline point-level geometry experiments.
+# Empty disables point retention and file I/O; it does not affect matching.
+raw_match_diagnostics_file: ""
+
+publish_visualization: true
+vpr_combined_image_topic: "/loose_vpr/visualization/vpr_match"
+visualization_height: 480
+visualization_cache_size: 8
+
+match_candidate_limit: 3 # Predicted tile plus bounded neighbour fallbacks; stop at the first well-supported result
+global_match_candidate_limit: 3 # Maximum ranked candidates matched for global initialization/recovery
+association_cache_size: 64
+association_ttl_sec: 2.0
+extrinsic_history_sec: 10.0
+yaw_init_sweep_enabled: true
+yaw_init_fast_accept_inliers: 15
+yaw_init_fast_accept_ratio: 0.45
+yaw_init_min_inliers: 15
+yaw_init_min_inlier_ratio: 0.40
+yaw_init_max_affine_rmse_px: 10.0
+yaw_init_required_consistent: 2
+yaw_init_max_angle_difference_deg: 10.0
+task_queue_size: 4
+completed_queue_size: 32
+# Maximum number of decoded satellite .sfc feature tiles retained in the
+# CPU-memory LRU cache; this does not limit candidates matched per query.
+satellite_lru_size: 2
+
+max_keypoints: 512
+keypoint_threshold: 0.004
+remove_borders: 4
+resize_long_edge: 512
+lightglue_match_threshold: 0.10
+# Apply legacy query-only CLAHE (clipLimit=3.0, tileGridSize=8x8) before
+# SuperPoint extraction. Satellite .sfc features are not modified.
+query_clahe_enabled: false
+
+min_raw_matches: 12
+min_inliers: 8
+min_inlier_ratio: 0.25
+ransac_reprojection_px: 5.0
+max_reprojection_rmse_px: 8.0
+min_inlier_coverage: 0.02
+# Orthophoto/map-registration uncertainty; the metadata affine supplies scale.
+map_registration_sigma_m: 2.0
+minimum_sigma_m: 2.0

@@ -1,0 +1,66 @@
+database_id: "geovins-lingshan-side200m-v1"
+satellite_cache_index: "/home/bds/Dataset/geoVINS/map_resource/lingshan/sat_feature_cache/index.yaml"
+satellite_metadata: "/home/bds/Dataset/geoVINS/map_resource/lingshan/map_tiles/side_200m/metadata.yaml"
+
+superpoint_onnx: "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.onnx"
+superpoint_engine: "$(find vins_vpr_config)/../weights/superpoint/superpoint_v1_sim_int32.engine"
+lightglue_onnx: "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.onnx"
+lightglue_engine: "$(find vins_vpr_config)/../weights/lightglue/superpoint_lightglue.engine"
+
+query_topic: "/loose_vpr/query"
+retrieval_topic: "/loose_vpr/retrieval"
+extrinsic_topic: "/vins_estimator/extrinsic"
+measurement_topic: "/loose_vpr/measurement"
+
+candidate_diagnostics_file: "/home/bds/vio_vpr_ws/src/FAVILoc/output/aerialvl/TD04/matcher_candidates.tsv"
+raw_match_diagnostics_file: "/home/bds/vio_vpr_ws/src/FAVILoc/output/aerialvl/TD04/matcher_match_points.tsv"
+
+publish_visualization: true
+vpr_combined_image_topic: "/loose_vpr/visualization/vpr_match"
+visualization_height: 480
+visualization_cache_size: 8
+
+match_candidate_limit: 3
+global_match_candidate_limit: 3
+association_cache_size: 64
+association_ttl_sec: 2.0
+extrinsic_history_sec: 10.0
+
+# Required because Query intentionally does not use GT/compass yaw in this
+# initial public-sequence test.
+yaw_init_sweep_enabled: true
+yaw_init_fast_accept_inliers: 15
+yaw_init_fast_accept_ratio: 0.45
+yaw_init_min_inliers: 15
+yaw_init_min_inlier_ratio: 0.40
+yaw_init_max_affine_rmse_px: 10.0
+yaw_init_required_consistent: 2
+yaw_init_max_angle_difference_deg: 10.0
+
+task_queue_size: 4
+completed_queue_size: 32
+satellite_lru_size: 2
+
+max_keypoints: 512
+keypoint_threshold: 0.004
+remove_borders: 4
+resize_long_edge: 512
+lightglue_match_threshold: 0.20
+query_clahe_enabled: true
+
+min_raw_matches: 12
+min_inliers: 12
+min_inlier_ratio: 0.25
+ransac_reprojection_px: 5.0
+max_reprojection_rmse_px: 8.0
+min_inlier_coverage: 0.02
+
+# Kept equal to the reviewed cross-dataset configuration. This is not tuned
+# from TD_03 GT; it can later be ablated as an assumed map-registration floor.
+map_registration_sigma_m: 2.0
+minimum_sigma_m: 2.0
+
+# Cross-sequence baseline: retain the TD01 validity/covariance policy.
+principal_resampling_enabled: false
+principal_model_disagreement_enabled: false
+principal_extrapolation_gate_enabled: false

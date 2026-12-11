@@ -1,0 +1,22 @@
+<launch>
+  <arg name="dataset" default="aerialvl"/>
+  <arg name="sequence" default="TD01"/>
+  <arg name="config_dir" default="$(find vins_vpr_config)/$(arg dataset)/$(arg sequence)"/>
+  <arg name="republish_compressed" default="$(eval arg('dataset') == 'aerialvl')"/>
+  <arg name="python_executable" default="$(optenv VPR_PYTHON python3)"/>
+  <arg name="tensorrt_library_dir" default="$(optenv TENSORRT_LIBRARY_DIR /usr/local/cuda/lib64)"/>
+
+  <include file="$(find vins_vpr_config)/launch/vio.launch">
+    <arg name="dataset" value="$(arg dataset)"/>
+    <arg name="sequence" value="$(arg sequence)"/>
+    <arg name="config_dir" value="$(arg config_dir)"/>
+    <arg name="republish_compressed" value="$(arg republish_compressed)"/>
+  </include>
+  <include file="$(find vins_vpr_config)/launch/localization.launch">
+    <arg name="dataset" value="$(arg dataset)"/>
+    <arg name="sequence" value="$(arg sequence)"/>
+    <arg name="config_dir" value="$(arg config_dir)"/>
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="tensorrt_library_dir" value="$(arg tensorrt_library_dir)"/>
+  </include>
+</launch>
