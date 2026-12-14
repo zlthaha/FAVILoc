@@ -1,0 +1,41 @@
+query_topic: "/loose_vpr/query"
+retrieval_topic: "/loose_vpr/retrieval"
+retrieval_top_k: 10
+# One row per candidate with both raw DINO rank and final policy rank. This
+# is diagnostic-only and does not change the published Retrieval message.
+diagnostics_file: ""
+# Match the reviewed VINS-VPR preprocessing: apply LAB CLAHE to the online
+# UAV query only (clipLimit=3.0, tileGridSize=8x8).  Satellite descriptors
+# remain unchanged, so the database does not need to be rebuilt.
+query_clahe_enabled: true
+# Fresh global descriptors run at 1 Hz; intermediate 2 Hz Query frames reuse the
+# latest candidate set and still execute current-frame SuperPoint/LightGlue.
+global_retrieval_interval_sec: 1.0
+
+# Global DINO/VLAD retrieval is used until fusion reaches STATE_ALIGNED and
+# resumes in STATE_GLOBAL_RECOVERY or STATE_GLOBAL_PROBE. While aligned, a fresh fused ENU pose
+# selects the nearest 120 m tile plus two bounded neighbour fallbacks. Matcher
+# evaluates a neighbour only when the preceding tile has weak local geometry;
+# unavailable prediction still does not silently trigger global retrieval.
+fused_position_prediction_enabled: true
+# Use the immediate pose-graph target for predicted-tile selection. The public
+# /loose_vpr/fusion/odometry topic is intentionally smoothed for consumers and
+# visualization, so feeding it back here would add avoidable prediction lag.
+fused_odometry_topic: "/loose_vpr/fusion/internal_odometry"
+fusion_status_topic: "/loose_vpr/fusion/status"
+map_origin_topic: "/loose_vpr/fusion/map_origin"
+prediction_max_tile_distance_m: 90.0
+prediction_max_age_sec: 1.0
+# During explicit global recovery, the value above is also the Gaussian
+# position-prior sigma. Candidates farther than 2*sigma are removed whenever
+# at least one local Top-K candidate exists; an empty local set falls back to
+# unrestricted global ordering so large real drift remains recoverable.
+# Sparse quarantined Fusion recovery hints reuse this sigma as a broad search
+# radius. They reorder candidates without discarding them and retain raw Top-1.
+
+# The retrieval manifest and matcher .sfc index describe the same Zhouzhi
+# side-120 m tile-ID universe, but store different feature representations.
+database_id: "replace-with-matcher-database-id"
+vpr_config_id: "zhouzhi-dino-key9-s4-vlad32-trt-v1-clahe-position"
+database_manifest: "/absolute/path/to/schema2/database_manifest.json"
+dino_engine_file: "$(find vins_vpr_config)/../weights/dino/dino_key9_s4_fp32.engine"

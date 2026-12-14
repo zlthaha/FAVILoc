@@ -1,0 +1,36 @@
+# This bridge reads the camera model from the normal VINS-Mono OpenCV YAML.
+# The online B<-C rotation is associated exactly here for virtual-nadir
+# reprojection and camera-yaw propagation.
+vins_config_file: "/absolute/path/to/vins_config.yaml"
+
+image_topic: "/frontend_image"
+vio_odom_topic: "/vins_estimator/odometry"
+extrinsic_topic: "/vins_estimator/extrinsic"
+# Dedicated VINS epoch-reset event; /feature_tracker/restart is consumed by
+# the estimator and must not be reused for its outgoing notification.
+restart_topic: "/vins_estimator/restart"
+query_topic: "/loose_vpr/query"
+yaw_feedback_topic: "/loose_vpr/measurement"
+# Optional per-query rectification/IPM geometry and timing TSV.
+preprocessing_diagnostics_file: ""
+
+input_image_is_rectified: false
+# Dataset-specific approximate raw GSD matching, BEFORE geometric correction.
+# 1 keeps the native image; e.g. 4 downsamples width and height by about 4.
+# K is scaled with the actual rounded dimensions; distortion is unchanged.
+# Retrieval / Matcher retain their own final network resizing (e.g. 512).
+gsd_downsample_factor: 1
+
+# Query publication requires an exact image/optimized-odometry timestamp pair;
+# interpolation is deliberately not supported.
+query_min_interval_sec: 1.0
+yaw_prior_valid: false
+# Counter-clockwise image rotation that makes the first published query
+# North-up. This is not an ENU heading measurement.
+yaw_prior_deg: 0.0
+# VINS-Fusion-compatible propagation uses +1. Set -1 only after confirming
+# that the camera/image convention is reversed in another dataset.
+yaw_delta_sign: 1.0
+odom_history_sec: 5.0
+image_history_sec: 5.0
+image_queue_size: 60

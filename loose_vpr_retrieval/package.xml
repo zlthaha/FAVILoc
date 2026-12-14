@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>vpr_loose_retrieval</name>
+  <version>0.1.0</version>
+  <description>DINO/VLAD and GT-oracle retrieval nodes for loose VINS-Mono/VPR coupling.</description>
+
+  <maintainer email="936712220@qq.com">Zhang Letian</maintainer>
+  <license>GPL-3.0-or-later</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>ament_cmake_python</build_depend>
+
+  <depend>nav_msgs</depend>
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>vpr_loose_msgs</depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>vins_vpr_config</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

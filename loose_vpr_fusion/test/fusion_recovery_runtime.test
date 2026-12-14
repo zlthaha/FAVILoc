@@ -1,0 +1,6 @@
+<launch>
+  <test test-name="fusion_recovery_runtime"
+        pkg="loose_vpr_fusion"
+        type="loose_vpr_fusion_runtime_tests"
+        time-limit="120.0" />
+</launch>

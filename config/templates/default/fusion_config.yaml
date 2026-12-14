@@ -1,0 +1,155 @@
+# General starting configuration; copy it and set the map origin for your map.
+# Algorithm values below match the C++ defaults. Sequence-specific settings
+# and historical experiment configurations are described in ../../README.md.
+# VINS odometry must describe the IMU/body pose in the Query header world frame.
+vio_odom_topic: "/vins_estimator/odometry"
+query_topic: "/loose_vpr/query"
+measurement_topic: "/loose_vpr/measurement"
+fused_odometry_topic: "/loose_vpr/fusion/odometry"
+fused_path_topic: "/loose_vpr/fusion/path"
+internal_odometry_topic: "/loose_vpr/fusion/internal_odometry"
+internal_path_topic: "/loose_vpr/fusion/internal_path"
+alignment_topic: "/loose_vpr/fusion/alignment"
+status_topic: "/loose_vpr/fusion/status"
+gt_path_topic: "/loose_vpr/fusion/gt_path"
+map_origin_topic: "/loose_vpr/fusion/map_origin"
+# Empty disables text output. The file uses TUM order:
+# timestamp tx ty tz qx qy qz qw.
+fused_result_file: ""
+# Online immediate internal odometry in the same TUM order; empty disables it.
+internal_result_file: ""
+# Per-query diagnostics output. Empty disables text output.
+diagnostics_file: ""
+# Optional ECEF-TUM ground truth. If it contains a valid pose, its first ECEF
+# position defines the GeographicLib ENU origin; otherwise the fallback below
+# is used.
+gt_file_path: ""
+map_frame: "loose_vpr_map"
+vins_frame: "world"
+publish_alignment_tf: true
+# VINS-Mono's odometry currently labels its body pose child as "world".
+# Fusion publishes the fused body pose under the fixed semantic name
+# "loose_vpr_body"; it is not a configurable coordinate frame.
+# Required map-specific values. These coordinates are an AerialVL example,
+# not a universal origin; replace BOTH when using another map.
+map_origin_longitude_deg: 120.456505002953
+map_origin_latitude_deg: 36.591252793895
+map_origin_altitude_m: 0.0
+map_vertical_offset_m: 0.0
+
+# Coarse Sim(2) initializes the epoch-static G_EV and all node-scale seeds.
+# The first window solve then refines a separate scale at each active node;
+# routine tracking continues with the same per-node scale state.
+# The node additionally requires three consecutive RANSAC/weighted-Procrustes
+# solutions to agree before locking the transform; no external yaw is consumed.
+# Epoch bootstrap always estimates a Sim(2) transform; no scale switch is
+# exposed because SE(2) bootstrap is not valid for arbitrary-scale VIO.
+bootstrap_min_samples: 8
+bootstrap_min_unique_tiles: 3
+bootstrap_max_samples: 80
+bootstrap_scale_min: 0.1
+bootstrap_scale_max: 8.0
+bootstrap_min_sample_separation_m: 2.5
+bootstrap_min_pair_baseline_m: 5.0
+bootstrap_min_baseline_m: 100.0
+# RANSAC/final-factor threshold. Pending recovery proposals are validated with
+# propagated covariance and innovation_chi2_gate.
+bootstrap_ransac_threshold_m: 8.0
+bootstrap_max_rmse_m: 5.0
+bootstrap_translation_sigma_floor_m: 3.0
+bootstrap_yaw_sigma_floor_deg: 3.0
+
+# Added in quadrature to the Matcher covariance, not an eigenvalue clamp.
+minimum_measurement_sigma_m: 5.0
+# Optional factor-only quadrature noise. Zero keeps the admission noise above. A smaller
+# value strengthens only measurements that have already passed all gates;
+# same-tile and quality covariance inflation still apply afterwards.
+pose_graph_factor_sigma_m: 0.0
+# Prediction-only physical consistency gate.  Tune this for tracking policy
+# (e.g. 8--12 m); it does not change RANSAC/recovery geometry thresholds.
+physical_residual_gate_m: 12.0
+innovation_chi2_gate: 9.21
+innovation_minimum_sigma_m: 3.0
+innovation_drift_sigma_per_sqrt_m: 0.25
+innovation_random_walk_m_per_sqrt_s: 0.25
+# Missing/low-quality visual observations and innovation rejects are evidence
+# of temporary unobservability, not proof that the predicted map region is
+# wrong. The time/distance budgets below trigger recovery only when both are
+# exhausted; spatially separated innovation contradictions may trigger it
+# earlier. Recovery is sticky and returns to predicted-tile tracking only after
+# independent multi-frame global validation succeeds.
+recovery_max_seconds_without_absolute: 30.0
+recovery_max_distance_without_absolute_m: 120.0
+# Recovery geometry has separate thresholds from the coarse bootstrap.
+recovery_min_sample_separation_m: 2.5
+recovery_min_pair_baseline_m: 5.0
+recovery_min_baseline_m: 40.0
+recovery_min_samples: 8
+local_recovery_min_samples: 8
+
+# Fixed-lag graph: each node is [east, north, yaw, log_scale].
+vio_relative_translation_sigma_m: 0.20
+vio_relative_translation_sigma_per_meter: 0.05
+vio_relative_yaw_sigma_deg: 0.25
+vio_relative_yaw_sigma_per_meter_deg: 0.03
+# Bounds match bootstrap so the initial graph seed remains feasible. The
+# scale multiplies VIO increments into metres; satellite map scale is fixed.
+vio_translation_scale_min: 0.1
+vio_translation_scale_max: 8.0
+vio_initial_log_scale_sigma: 0.10
+# Default: jointly optimize local scale at every active node using raw VIO
+# increments and VPR factors; propagate with the latest committed node scale.
+window_scale_optimization_enabled: true
+# Keep true for normal operation. False freezes routine scales for ablation,
+# while initialization/recovery retain their validated scale solve.
+routine_window_scale_optimization_enabled: true
+# General starting value. Archived TD04/TD06 use 0.06 instead of 0.12.
+window_log_scale_random_walk_per_sqrt_s: 0.12
+# Routine graph commit budget only; 0 retains max(3 m, measurement sigma).
+# A positive value changes neither factor weights nor innovation gates.
+tracking_commit_max_translation_m: 0.0
+# Legacy controls are disabled; per-node graph scales own propagation.
+# Internal graph-test compatibility only; it does not select production recovery.
+se2_only_graph_enabled: true
+vio_log_scale_random_walk_per_sqrt_s: 0.01
+local_scale_propagation_enabled: false
+local_pair_scale_prediction_enabled: false
+local_scale_jump_detection_enabled: false
+# Legacy A/B switch; cannot be combined with the window-scale graph.
+adaptive_sim2_tracking_enabled: false
+pose_graph_huber_delta: 2.0
+pose_graph_max_iterations: 10
+pose_graph_max_solver_time_sec: 0.08
+# About 60 s at 10 Hz; older states are carried by an [SE(2), log-scale] prior.
+pose_graph_max_nodes: 600
+# Retained VIO history for exact camera-timestamp association.
+odom_history_sec: 10.0
+# Fusion associates each measurement with the VIO pose carrying the same
+# camera exposure timestamp. VINS applies its camera/IMU td internally.
+# Valid measurements inside this same-tile interval still update health, but
+# do not add another correlated pose-graph factor or trigger an optimization.
+same_tile_min_interval_sec: 0.5
+same_tile_covariance_inflation: 4.0
+# Optional strict A/B control: 0.0 reuses same_tile_covariance_inflation;
+# set to 1.0 to remove repeated-tile inflation only from accepted graph
+# factors while retaining the admission/health covariance above.
+same_tile_factor_covariance_inflation: 2.0
+# Soft weighting for weak Matcher principal-point support. Multiplies graph
+# covariance only; 1.0 disables it. This is an empirical confidence penalty.
+weak_principal_support_factor_covariance_inflation: 4.0
+adaptive_same_tile_min_inflation: 3.5
+adaptive_same_tile_inflation_enabled: true
+quality_evidence_enabled: false
+# Experimental: conditionally strengthen one graph factor after four
+# consecutive geometry- and temporal-consistent observations from one tile.
+allow_global_tracking_factor: false
+global_tracking_factor_min_inlier_count: 32
+global_tracking_factor_min_raw_match_count: 50
+global_tracking_factor_min_inlier_coverage: 0.15
+measurement_queue_size: 32
+# Z is VIO relative height plus map_vertical_offset_m, never an absolute
+# visual-height measurement.
+vertical_output_sigma_m: 1000.0
+# Public output is smoothed; internal path updates on graph commit and
+# internal odometry on the next VIO sample.
+output_smoothing_time_constant_sec: 3.0

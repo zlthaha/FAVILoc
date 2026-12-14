@@ -1,0 +1,56 @@
+# TD03 | matcher | Edit this sequence only.
+# Match against the same tiles as vpr_config.yaml.
+satellite_cache_index: '{map_database}/AerialVL/lingshan_side200m/sat_feature_cache/index.yaml'
+satellite_metadata: '{map_database}/AerialVL/lingshan_side200m/satellite_metadata.yaml'
+
+# Save individual correspondences only in detailed diagnostic mode.
+record_match_points: true
+
+# Candidate processing and cache limits
+match_candidate_limit: 3
+global_match_candidate_limit: 3
+association_cache_size: 64
+association_ttl_sec: 2.0
+extrinsic_history_sec: 10.0
+task_queue_size: 4
+completed_queue_size: 32
+satellite_lru_size: 2
+allow_raw_query_diagnostics: false
+
+# Heading search when no heading prior is available
+yaw_init_sweep_enabled: true
+yaw_init_fast_accept_inliers: 15
+yaw_init_fast_accept_ratio: 0.45
+yaw_init_min_inliers: 15
+yaw_init_min_inlier_ratio: 0.4
+yaw_init_max_affine_rmse_px: 10.0
+yaw_init_required_consistent: 2
+yaw_init_max_angle_difference_deg: 10.0
+
+# SuperPoint, LightGlue and homography verification
+max_keypoints: 512
+keypoint_threshold: 0.004
+remove_borders: 4
+resize_long_edge: 512
+lightglue_match_threshold: 0.2
+min_raw_matches: 12
+min_inliers: 12
+min_inlier_ratio: 0.25
+ransac_reprojection_px: 5.0
+max_reprojection_rmse_px: 8.0
+min_inlier_coverage: 0.02
+
+# Position covariance and optional principal-point checks
+map_registration_sigma_m: 2.0
+minimum_sigma_m: 2.0
+principal_resampling_enabled: false
+principal_resampling_samples: 64  # 16 to 256, when enabled
+principal_model_disagreement_enabled: false
+principal_extrapolation_gate_enabled: false
+principal_extrapolation_gate_min_distance_ratio: 0.25
+principal_extrapolation_gate_max_model_disagreement_m: 4.0
+
+# Visualization
+publish_visualization: true
+visualization_height: 480
+visualization_cache_size: 8
