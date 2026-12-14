@@ -1,0 +1,38 @@
+<launch>
+  <arg name="dataset" default="aerialvl"/>
+  <arg name="sequence" default="TD01"/>
+  <arg name="config_dir" default=""/>
+  <arg name="run_dir" default="$(find vins_vpr_config)/../output/$(arg dataset)/$(arg sequence)/$(anon run)"/>
+  <arg name="record_diagnostics" default="false"/>
+  <arg name="record_timing" default="false"/>
+  <arg name="verbosity" default="INFO"/>
+  <arg name="override" default=""/>
+  <arg name="map" default=""/>
+  <arg name="weights" default=""/>
+  <arg name="runtime" value="$(eval arg('config_dir') or arg('run_dir') + '/runtime')"/>
+  <arg name="python_executable" default="$(optenv VPR_PYTHON python3)"/>
+  <arg name="tensorrt_library_dir" default="$(optenv TENSORRT_LIBRARY_DIR /usr/local/cuda/lib64)"/>
+
+  <env name="FAVILOC_VERBOSITY" value="$(arg verbosity)"/>
+  <env name="FAVILOC_TIMING_DIR" value="$(eval arg('runtime') + '/..' if arg('record_timing') else '')"/>
+  <include if="$(eval not arg('config_dir'))" file="$(find vins_vpr_config)/launch/prepare.launch">
+    <arg name="dataset" value="$(arg dataset)"/>
+    <arg name="sequence" value="$(arg sequence)"/>
+    <arg name="run_dir" value="$(arg run_dir)"/>
+    <arg name="record_diagnostics" value="$(arg record_diagnostics)"/>
+    <arg name="override" value="$(arg override)"/>
+    <arg name="map" value="$(arg map)"/>
+    <arg name="weights" value="$(arg weights)"/>
+  </include>
+
+  <include file="$(find loose_vpr_query)/launch/loose_vpr_local_stack.launch">
+    <arg name="query_config" value="$(arg runtime)/query_config.yaml"/>
+    <arg name="matcher_config" value="$(arg runtime)/matcher_config.yaml"/>
+    <arg name="fusion_config" value="$(arg runtime)/fusion_config.yaml"/>
+  </include>
+  <include file="$(find vpr_loose_retrieval)/launch/loose_vpr_retrieval.launch">
+    <arg name="config" value="$(arg runtime)/vpr_config.yaml"/>
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="tensorrt_library_dir" value="$(arg tensorrt_library_dir)"/>
+  </include>
+</launch>

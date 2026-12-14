@@ -1,0 +1,24 @@
+<launch>
+  <arg name="config_path" default=""/>
+  <arg name="run_dir" default="$(find vins_vpr_config)/../output/aerialvl/TD02/$(anon run)"/>
+  <include if="$(eval not arg('config_path'))" file="$(find vins_vpr_config)/launch/prepare.launch">
+    <arg name="dataset" value="aerialvl"/>
+    <arg name="sequence" value="TD02"/>
+    <arg name="run_dir" value="$(arg run_dir)"/>
+  </include>
+  <arg name="resolved" value="$(eval arg('config_path') or arg('run_dir') + '/runtime/vins_config.yaml')"/>
+  <arg name="republish_compressed" default="true"/>
+
+  <!-- TD_02 stores only CompressedImage. VINS consumes the raw image topic,
+       while preserving the original header timestamp. -->
+  <node if="$(arg republish_compressed)"
+        pkg="image_transport"
+        type="republish"
+        name="geovins_td02_image_republish"
+        output="screen"
+        args="compressed in:=/camera_array/cam0/image_raw raw out:=/camera_array/cam0/image_raw"/>
+
+  <include file="$(find vins_estimator)/launch/zhouzhi.launch">
+    <arg name="config_path" value="$(arg resolved)"/>
+  </include>
+</launch>

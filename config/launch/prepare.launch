@@ -1,0 +1,16 @@
+<launch>
+  <arg name="dataset"/>
+  <arg name="sequence"/>
+  <arg name="run_dir"/>
+  <arg name="record_diagnostics" default="false"/>
+  <arg name="diagnostic_flag" value="$(eval '--record-diagnostics' if arg('record_diagnostics') else '')"/>
+  <arg name="override" default=""/>
+  <arg name="map" default=""/>
+  <arg name="weights" default=""/>
+  <!-- A command parameter is evaluated synchronously during XML loading, before rosparam reads the files. -->
+  <param name="/faviloc/config_snapshot" type="str"
+         command="/usr/bin/python3 '$(find vins_vpr_config)/scripts/prepare_outputs.py'
+                  --dataset '$(arg dataset)' --sequence '$(arg sequence)' --run-dir '$(arg run_dir)'
+                  $(arg diagnostic_flag)
+                  --override '$(arg override)' --map '$(arg map)' --weights '$(arg weights)'"/>
+</launch>

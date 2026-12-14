@@ -1,0 +1,1 @@
+<launch><arg name="config"/><node pkg="loose_vpr_fusion" type="loose_vpr_fusion_node" name="loose_vpr_fusion" output="screen"><rosparam command="load" file="$(arg config)"/></node></launch>

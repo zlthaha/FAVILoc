@@ -1,0 +1,21 @@
+<launch>
+  <arg name="config_path" default=""/>
+  <arg name="run_dir" default="$(find vins_vpr_config)/../output/zhouzhi/Zhouzhi01/$(anon run)"/>
+  <include if="$(eval not arg('config_path'))" file="$(find vins_vpr_config)/launch/prepare.launch">
+    <arg name="dataset" value="zhouzhi"/>
+    <arg name="sequence" value="Zhouzhi01"/>
+    <arg name="run_dir" value="$(arg run_dir)"/>
+  </include>
+  <arg name="resolved" value="$(eval arg('config_path') or arg('run_dir') + '/runtime/vins_config.yaml')"/>
+	  <arg name="vins_path" default = "$(find feature_tracker)/../config/../" />
+    
+    <node name="feature_tracker" pkg="feature_tracker" type="feature_tracker" output="log">
+        <param name="config_file" type="string" value="$(arg resolved)" />
+        <param name="vins_folder" type="string" value="$(arg vins_path)" />
+    </node>
+
+    <node name="vins_estimator" pkg="vins_estimator" type="vins_estimator" output="screen">
+       <param name="config_file" type="string" value="$(arg resolved)" />
+    </node>
+
+</launch>

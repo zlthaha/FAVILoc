@@ -1,0 +1,91 @@
+# TD03 | vins | Edit this sequence only.
+# Camera and IMU calibration. Camera pose in IMU; td in seconds.
+imu_topic: /imu/data
+image_topic: /camera_array/cam0/image_raw
+model_type: PINHOLE
+camera_name: camera
+image_width: 2048
+image_height: 1536
+distortion_parameters:
+  k1: -0.08683013432585018
+  k2: 0.0701894251004425
+  p1: -0.0007017351213969548
+  p2: -0.000460579496909797
+projection_parameters:
+  fx: 1195.0521207906766
+  fy: 1182.9630662142304
+  cx: 1002.6733832886946
+  cy: 750.2384365311531
+estimate_extrinsic: 0
+extrinsicRotation:
+  rows: 3
+  cols: 3
+  dt: d
+  data:
+  - 0.999904
+  - -0.00950044
+  - -0.01008596
+  - -0.00936455
+  - -0.99986587
+  - 0.01343674
+  - -0.01021226
+  - -0.013341
+  - -0.99985885
+extrinsicTranslation:
+  rows: 3
+  cols: 1
+  dt: d
+  data:
+  - -0.05652382
+  - -0.00246098
+  - -0.08110802
+acc_n: 0.12
+gyr_n: 0.03
+acc_w: 0.002
+gyr_w: 0.0003
+g_norm: 9.7981
+estimate_td: 0
+td: -0.01
+rolling_shutter: 0
+rolling_shutter_tr: 0.0
+
+# Image processing and feature tracking (freq in Hz; distances in pixels)
+image_resize: 1
+image_resize_scale: 0.5  # only when image_resize = 1
+max_cnt: 200
+min_dist: 25
+freq: 7
+F_threshold: 1.0
+reject_feature: 1
+flow_back: 1
+show_track: 1
+equalize: 1
+fisheye: 0
+
+# Solver and keyframes
+max_solver_time: 0.04  # seconds per solve
+max_num_iterations: 8
+keyframe_parallax: 10.0
+use_far_weighting: 1
+far_threshold: 0.02
+failure_detection_enabled: 0  # 1 = restart VINS on detected failure
+
+# Initialization and optional accelerometer / gyroscope bias priors
+initialization_mode: gnss_assisted  # legacy | gnss_assisted
+initial_relative_parallax_px: 30.0
+strict_initialization_features: 1
+min_long_track_num: 40
+max_new_feature_ratio: 0.5
+use_initial_bias_prior: 1
+initial_bas_var: 0.01
+initial_bgs_var: 0.01
+
+# Only used by gnss_assisted
+gnss_topic: /vins/gnss/navsatfix
+gnss_init_min_samples: 5
+gnss_init_min_baseline_m: 5.0
+gnss_init_association_tolerance_sec: 0.08
+gnss_init_max_position_sigma_m: 8.0
+gnss_init_max_speed_mps: 30.0
+gnss_init_max_rmse_m: 8.0
+gnss_init_anchor_optimizations: 12

@@ -1,0 +1,17 @@
+<launch>
+  <!-- Retrieval is the sibling loose_vpr_retrieval module; start its node
+       separately with its own database/model configuration. -->
+  <arg name="query_config"/>
+  <arg name="matcher_config"/>
+  <arg name="fusion_config"/>
+
+  <include file="$(find loose_vpr_query)/launch/loose_vpr_query.launch">
+    <arg name="config" value="$(arg query_config)"/>
+  </include>
+  <include file="$(find loose_vpr_matcher)/launch/loose_vpr_matcher.launch">
+    <arg name="config" value="$(arg matcher_config)"/>
+  </include>
+  <include file="$(find loose_vpr_fusion)/launch/loose_vpr_fusion.launch">
+    <arg name="config" value="$(arg fusion_config)"/>
+  </include>
+</launch>

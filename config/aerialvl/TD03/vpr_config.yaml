@@ -1,0 +1,13 @@
+# TD03 | vpr | Edit this sequence only.
+# The manifest identifies the database and descriptor format.
+database_manifest: '{map_database}/AerialVL/lingshan_side200m/retrieval/database_manifest.json'
+
+# Global retrieval and position prediction
+retrieval_policy: ours  # ours | global_always
+retrieval_top_k: 10
+query_clahe_enabled: true  # shared by retrieval and matching
+global_retrieval_interval_sec: 1.0
+fused_position_prediction_enabled: true
+prediction_max_tile_distance_m: 90.0
+prediction_max_age_sec: 1.0
+allow_raw_query_diagnostics: false

@@ -1,0 +1,24 @@
+<launch>
+  <arg name="config_path" default=""/>
+  <arg name="run_dir" default="$(find vins_vpr_config)/../output/aerialvl/TD10/$(anon run)"/>
+  <include if="$(eval not arg('config_path'))" file="$(find vins_vpr_config)/launch/prepare.launch">
+    <arg name="dataset" value="aerialvl"/>
+    <arg name="sequence" value="TD10"/>
+    <arg name="run_dir" value="$(arg run_dir)"/>
+  </include>
+  <arg name="resolved" value="$(eval arg('config_path') or arg('run_dir') + '/runtime/vins_config.yaml')"/>
+  <arg name="republish_compressed" default="true"/>
+
+  <!-- TD_10 stores CompressedImage only. Preserve its header stamp while
+       exposing the raw Image topic consumed by VINS-Mono. -->
+  <node if="$(arg republish_compressed)"
+        pkg="image_transport"
+        type="republish"
+        name="aerialvl_td10_image_republish"
+        output="screen"
+        args="compressed in:=/camera_array/cam0/image_raw raw out:=/camera_array/cam0/image_raw"/>
+
+  <include file="$(find vins_estimator)/launch/zhouzhi.launch">
+    <arg name="config_path" value="$(arg resolved)"/>
+  </include>
+</launch>

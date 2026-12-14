@@ -1,0 +1,47 @@
+<launch>
+  <arg name="bag"/>
+  <arg name="config"/>
+  <arg name="output_dir"/>
+  <arg name="rate" default="1.0"/>
+  <arg name="pose_graph_factor_sigma_m" default="-1.0"/>
+  <arg name="pose_graph_optimization_audit_enabled" default="false"/>
+  <arg name="pose_graph_optimization_audit_start_sec" default="0.0"/>
+  <arg name="pose_graph_optimization_audit_end_sec" default="0.0"/>
+  <arg name="startup_delay_sec" default="1.0"/>
+  <arg name="drain_sec" default="3.0"/>
+
+  <!-- Header timestamps come from the fixed bag. Wall time deliberately keeps
+       Fusion's work timer running while the final measurement is drained. -->
+  <param name="/use_sim_time" value="false"/>
+
+  <node pkg="loose_vpr_fusion"
+        type="loose_vpr_fusion_node"
+        name="loose_vpr_fusion"
+        output="screen"
+        clear_params="true"
+        required="true">
+    <rosparam command="load" file="$(arg config)"/>
+    <param if="$(eval float(arg('pose_graph_factor_sigma_m')) >= 0.0)"
+           name="pose_graph_factor_sigma_m"
+           value="$(arg pose_graph_factor_sigma_m)"/>
+    <param if="$(arg pose_graph_optimization_audit_enabled)"
+           name="pose_graph_optimization_audit_file"
+           value="$(arg output_dir)/pose_graph_optimization_audit.tsv"/>
+    <param if="$(arg pose_graph_optimization_audit_enabled)"
+           name="pose_graph_optimization_audit_start_sec"
+           value="$(arg pose_graph_optimization_audit_start_sec)"/>
+    <param if="$(arg pose_graph_optimization_audit_enabled)"
+           name="pose_graph_optimization_audit_end_sec"
+           value="$(arg pose_graph_optimization_audit_end_sec)"/>
+    <param name="fused_result_file" value="$(arg output_dir)/fusion_public.txt"/>
+    <param name="internal_result_file" value="$(arg output_dir)/fusion_internal.txt"/>
+    <param name="diagnostics_file" value="$(arg output_dir)/fusion_diagnostics.tsv"/>
+  </node>
+
+  <node pkg="loose_vpr_fusion"
+        type="replay_fusion_inputs.py"
+        name="fixed_fusion_input_replay"
+        output="screen"
+        required="true"
+        args="--bag $(arg bag) --rate $(arg rate) --startup-delay-sec $(arg startup_delay_sec) --drain-sec $(arg drain_sec)"/>
+</launch>

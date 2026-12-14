@@ -1,0 +1,12 @@
+<launch>
+  <arg name="runtime_dir" default=""/>
+  <arg name="python_executable"
+       default="$(optenv VPR_PYTHON python3)"/>
+
+  <include file="$(find vins_vpr_config)/launch/localization.launch">
+    <arg name="dataset" value="aerialvl"/>
+    <arg name="sequence" value="TD10"/>
+    <arg name="config_dir" value="$(arg runtime_dir)"/>
+    <arg name="python_executable" value="$(arg python_executable)"/>
+  </include>
+</launch>

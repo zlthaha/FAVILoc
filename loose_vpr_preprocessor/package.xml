@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>loose_vpr_preprocessor</name>
+  <version>0.1.0</version>
+  <description>Georeferenced satellite tiling, DINO/VLAD database and SuperPoint cache preparation.</description>
+  <maintainer email="zlthaha@users.noreply.github.com">VIO VPR maintainers</maintainer>
+  <license>GPL-3.0</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>loose_vpr_matcher</depend>
+  <depend>rospy</depend>
+  <depend>vpr_loose_retrieval</depend>
+  <build_depend>libeigen3-dev</build_depend>
+  <build_depend>libopencv-dev</build_depend>
+  <build_depend>libgdal-dev</build_depend>
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>roslib</exec_depend>
+  <exec_depend>vins_vpr_config</exec_depend>
+  <exec_depend>python3-rospkg</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-rasterio</exec_depend>
+  <exec_depend>python3-pyproj</exec_depend>
+  <exec_depend>python3-defusedxml</exec_depend>
+</package>
